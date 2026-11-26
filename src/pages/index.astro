@@ -1,0 +1,361 @@
+---
+import Base from '../layouts/Base.astro';
+import { shop, products, sizeChart, policies, care } from '../shop';
+const p = products[0];
+const price = `${shop.currency}${shop.price}`;
+---
+<Base>
+	<!-- NAV -->
+	<header class="nav" id="top">
+		<a href="#top" class="brand" aria-label={`${shop.name} home`}>
+			<span class="brand-moon" aria-hidden="true"></span>
+			<span>Oh KAY <em>Inked</em></span>
+		</a>
+		<nav aria-label="Main">
+			<a href="#shop">Shop</a>
+			<a href="#sizes">Size guide</a>
+			<a href="#made">How it’s made</a>
+			<a href="#faq">FAQ</a>
+		</nav>
+		<a href="#shop" class="btn btn-small">Shop the drop</a>
+	</header>
+
+	<main>
+		<!-- HERO -->
+		<section class="hero">
+			<div class="hero-text">
+				<p class="eyebrow"><span class="kanji" aria-hidden="true">墨</span> Drop 01 · Hot Villain line</p>
+				<h1>Wear the <span class="red">villain.</span></h1>
+				<p class="lede">{shop.tagline} Every shirt is made by one artist in {shop.town}, so no two come out the same.</p>
+				<div class="hero-cta">
+					<button class="btn" data-open-product={p.id}>Shop Crimson Moon · {price}</button>
+					<a href="#sizes" class="btn btn-ghost">Find my size</a>
+				</div>
+				<ul class="hero-facts">
+					<li><strong>Hand</strong> painted</li>
+					<li><strong>Own</strong> characters</li>
+					<li><strong>1</strong> of a kind</li>
+				</ul>
+			</div>
+			<div class="hero-art">
+				<div class="moon" aria-hidden="true"></div>
+				<div class="tilt" data-tilt>
+					<img src={p.images[0].src} alt={p.images[0].alt} width="1174" height="1600" />
+					<span class="glare" aria-hidden="true"></span>
+				</div>
+				<span class="sticker">Ready now: size S</span>
+			</div>
+			<div class="petals" aria-hidden="true">
+				{Array.from({ length: 9 }).map((_, i) => <span style={`--i:${i}`}></span>)}
+			</div>
+		</section>
+
+		<div class="marquee" aria-hidden="true">
+			<div class="track">
+				{Array.from({ length: 2 }).map(() => (
+					<span>Painted by hand ✦ Original anime characters ✦ Made in {shop.town} ✦ Pre-orders open ✦ No two alike ✦&nbsp;</span>
+				))}
+			</div>
+		</div>
+
+		<!-- SHOP -->
+		<section id="shop" class="section">
+			<div class="section-head">
+				<p class="eyebrow">The shop</p>
+				<h2>Drop 01</h2>
+				<p>One design out now. More villains (and art) on the way.</p>
+			</div>
+			<div class="grid">
+				<button class="card card-live" data-open-product={p.id}>
+					<div class="card-img">
+						<img src={p.images[1].src} alt={p.images[1].alt} loading="lazy" />
+						<img class="card-img-alt" src={p.images[0].src} alt="" loading="lazy" />
+					</div>
+					<div class="card-body">
+						<span class="tag">{p.line}</span>
+						<h3>{p.name}</h3>
+						<p>{p.blank}</p>
+						<div class="card-foot"><span class="price">{price}</span><span class="link">View →</span></div>
+					</div>
+				</button>
+
+				<div class="card card-locked" tabindex="0">
+					<div class="card-img locked-art">
+						<svg viewBox="0 0 200 240" aria-hidden="true">
+							<circle cx="100" cy="95" r="62" class="lk-moon" />
+							<path class="lk-fig" d="M40 92h120l-10 8H50z M78 100c4 30 2 70-14 126h72c-16-56-18-96-14-126z M128 120l52-70" />
+						</svg>
+						<span class="lock">Coming soon</span>
+					</div>
+					<div class="card-body">
+						<span class="tag">Lone Warrior line</span>
+						<h3>Next drop</h3>
+						<p>A ronin under a blood moon. Hover to peek.</p>
+						<div class="card-foot"><span class="price muted">Soon</span></div>
+					</div>
+				</div>
+
+				<div class="card card-locked card-art" tabindex="0">
+					<div class="card-img locked-art art-frame">
+						<span class="frame"><span class="kanji big" aria-hidden="true">墨</span></span>
+						<span class="lock">Later</span>
+					</div>
+					<div class="card-body">
+						<span class="tag">Beyond shirts</span>
+						<h3>Art prints &amp; originals</h3>
+						<p>Room on the wall for the same characters.</p>
+						<div class="card-foot"><span class="price muted">Later</span></div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- INK SPOTLIGHT -->
+		<section class="section spotlight-wrap">
+			<div class="section-head">
+				<p class="eyebrow">Up close</p>
+				<h2>Look into the ink</h2>
+				<p>Move your mouse (or finger) over the art to see the brushwork up close.</p>
+			</div>
+			<div class="spotlight" data-spotlight>
+				<img src={p.images[1].src} alt="The Crimson Moon print, lit up where you point" loading="lazy" />
+			</div>
+		</section>
+
+		<!-- SIZE GUIDE -->
+		<section id="sizes" class="section sizes">
+			<div class="section-head">
+				<p class="eyebrow">Size guide</p>
+				<h2>Find your fit</h2>
+				<p>Grab a T-shirt you love, lay it flat, and measure it like the drawing. Then type the number in.</p>
+			</div>
+			<div class="sizes-grid">
+				<figure class="tee-diagram">
+					<svg viewBox="0 0 320 300" role="img" aria-label="Flat T-shirt: chest is measured straight across from armpit to armpit; length is measured from the top of the shoulder to the bottom hem">
+						<path class="tee" d="M110 20c10 14 30 20 50 20s40-6 50-20l60 26 30 56-44 18-16-30v190H70V90l-16 30-44-18 30-56z" />
+						<line x1="72" y1="104" x2="248" y2="104" class="m m-chest" />
+						<line x1="262" y1="30" x2="262" y2="278" class="m m-length" />
+						<text x="160" y="96" class="m-label">Chest (armpit to armpit)</text>
+						<text x="270" y="160" class="m-label" transform="rotate(90 270 160)">Length</text>
+					</svg>
+				</figure>
+				<div>
+					<label class="finder">
+						<span>My shirt’s chest, flat (cm)</span>
+						<input type="number" inputmode="decimal" min="30" max="90" placeholder="e.g. 48" data-finder />
+					</label>
+					<p class="finder-out" data-finder-out aria-live="polite">Your size will show up here.</p>
+					<table class="chart">
+						<thead><tr><th>Size</th><th>Chest (flat)</th><th>Length</th></tr></thead>
+						<tbody>
+							{Object.entries(sizeChart).map(([s, m]) => (
+								<tr data-size-row={s}>
+									<td>{s}</td>
+									<td>{m.chest ? `${m.chest} cm` : '…'}</td>
+									<td>{m.length ? `${m.length} cm` : '…'}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+					<p class="small">Blank tees are women’s fit, from Pep. Between sizes? Go one up for a looser fit.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- HOW IT'S MADE -->
+		<section id="made" class="section">
+			<div class="section-head">
+				<p class="eyebrow">How it’s made</p>
+				<h2>From sketch to shirt</h2>
+			</div>
+			<ol class="steps">
+				<li><span class="num">01</span><h3>Draw</h3><p>Each character starts as my own drawing. No copied anime, only originals.</p></li>
+				<li><span class="num">02</span><h3>Cut</h3><p>The art becomes a stencil, cut out by hand.</p></li>
+				<li><span class="num">03</span><h3>Paint</h3><p>Fabric paint goes on through the stencil, layer by layer.</p></li>
+				<li><span class="num">04</span><h3>Set</h3><p>Once dry, the paint is heat-set with an iron so it lasts in the wash.</p></li>
+			</ol>
+			<div class="care">
+				<h3>Care card</h3>
+				<ul>{care.map((c) => <li>{c}</li>)}</ul>
+			</div>
+		</section>
+
+		<!-- FAQ -->
+		<section id="faq" class="section faq">
+			<div class="section-head">
+				<p class="eyebrow">Good to know</p>
+				<h2>Orders, payment &amp; delivery</h2>
+			</div>
+			<div class="faq-list">
+				{policies.map((x) => (
+					<details>
+						<summary>{x.q}</summary>
+						<p>{x.a}</p>
+					</details>
+				))}
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer">
+		<div class="brand"><span class="brand-moon" aria-hidden="true"></span><span>Oh KAY <em>Inked</em></span></div>
+		<p>Original designs. Please don’t copy or resell them.</p>
+		<p class="small">© {new Date().getFullYear()} {shop.name} · {shop.town}, South Africa</p>
+	</footer>
+
+	<!-- PRODUCT PANEL -->
+	<dialog class="product" id={`dlg-${p.id}`} aria-labelledby="pd-title">
+		<button class="close" data-close aria-label="Close">×</button>
+		<div class="pd">
+			<div class="pd-gallery">
+				<div class="pd-main" data-lens-host>
+					<img src={p.images[0].src} alt={p.images[0].alt} data-main />
+					<span class="lens" data-lens aria-hidden="true"></span>
+				</div>
+				<div class="thumbs">
+					{p.images.map((im, i) => (
+						<button class={i === 0 ? 'thumb on' : 'thumb'} data-thumb={im.src} data-alt={im.alt} aria-label={`Show photo ${i + 1}`}>
+							<img src={im.src} alt="" />
+						</button>
+					))}
+				</div>
+				<p class="small">Hover the photo to zoom.</p>
+			</div>
+			<div class="pd-info">
+				<span class="tag">{p.line}</span>
+				<h2 id="pd-title">{p.name}</h2>
+				<p class="price big">{price}</p>
+				<p>{p.blurb}</p>
+				<fieldset class="size-pick">
+					<legend>Size <a href="#sizes" data-close>size guide</a></legend>
+					<div class="size-btns">
+						{p.sizes.map((s) => (
+							<button type="button" class={p.inStock[s] ? 'sz ready' : 'sz'} data-size={s} aria-pressed="false">
+								{s}{p.inStock[s] ? <i>ready</i> : null}
+							</button>
+						))}
+					</div>
+				</fieldset>
+				<div class="status" data-status>Pick a size to see when you can have it.</div>
+				<a class="btn btn-wa disabled" data-order href="#" aria-disabled="true" target="_blank" rel="noopener">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.2-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.2-3.6-.8-3-1.2-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .1 0 .7-.2 1.3Z"/></svg>
+					Order on WhatsApp
+				</a>
+				<ul class="pd-notes">
+					<li>Pay by EFT or cash</li>
+					<li>Collect in {shop.town}, or Pudo locker further away</li>
+					<li>Painted by hand, so yours is one of a kind</li>
+				</ul>
+			</div>
+		</div>
+	</dialog>
+
+	<script is:inline define:vars={{ shop, product: p, sizeChart }}>
+		// ---------- product panel ----------
+		const dlg = document.getElementById('dlg-' + product.id);
+		document.querySelectorAll('[data-open-product]').forEach((b) =>
+			b.addEventListener('click', () => dlg.showModal())
+		);
+		dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+		dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+		const main = dlg.querySelector('[data-main]');
+		dlg.querySelectorAll('[data-thumb]').forEach((t) =>
+			t.addEventListener('click', () => {
+				main.src = t.dataset.thumb;
+				main.alt = t.dataset.alt;
+				dlg.querySelectorAll('.thumb').forEach((x) => x.classList.toggle('on', x === t));
+			})
+		);
+
+		// magnifier lens
+		const host = dlg.querySelector('[data-lens-host]');
+		const lens = dlg.querySelector('[data-lens]');
+		const Z = 2.6;
+		host.addEventListener('pointermove', (e) => {
+			const r = host.getBoundingClientRect();
+			const x = e.clientX - r.left, y = e.clientY - r.top;
+			lens.style.left = x + 'px';
+			lens.style.top = y + 'px';
+			lens.style.backgroundImage = `url(${main.src})`;
+			lens.style.backgroundSize = `${r.width * Z}px ${r.height * Z}px`;
+			lens.style.backgroundPosition = `${-(x * Z - 70)}px ${-(y * Z - 70)}px`;
+			host.classList.add('zoom');
+		});
+		host.addEventListener('pointerleave', () => host.classList.remove('zoom'));
+
+		// size + order
+		const status = dlg.querySelector('[data-status]');
+		const order = dlg.querySelector('[data-order]');
+		const R = shop.currency;
+		dlg.querySelectorAll('[data-size]').forEach((b) =>
+			b.addEventListener('click', () => {
+				dlg.querySelectorAll('[data-size]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+				const s = b.dataset.size;
+				const ready = (product.inStock[s] || 0) > 0;
+				status.innerHTML = ready
+					? `<b class="ok">Ready now.</b> Pay ${R}${shop.price} and it’s yours.`
+					: `<b>Pre-order.</b> Pay ${R}${shop.deposit} now, ${R}${shop.price - shop.deposit} when you collect. Ready in about 7 days.`;
+				const msg = `Hi Kay! I’d like to order the ${product.name} shirt in size ${s} (${ready ? 'ready now' : 'pre-order'}, ${R}${shop.price}).`;
+				order.href = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(msg)}`;
+				order.classList.remove('disabled');
+				order.removeAttribute('aria-disabled');
+			})
+		);
+		order.addEventListener('click', (e) => {
+			if (order.classList.contains('disabled')) { e.preventDefault(); status.classList.add('nudge'); setTimeout(() => status.classList.remove('nudge'), 500); }
+		});
+
+		// ---------- hero tilt ----------
+		const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const tilt = document.querySelector('[data-tilt]');
+		if (tilt && !reduce) {
+			const art = tilt.parentElement;
+			art.addEventListener('pointermove', (e) => {
+				const r = art.getBoundingClientRect();
+				const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+				tilt.style.transform = `rotateY(${px * 14}deg) rotateX(${-py * 14}deg)`;
+				tilt.style.setProperty('--gx', (px + 0.5) * 100 + '%');
+				tilt.style.setProperty('--gy', (py + 0.5) * 100 + '%');
+				art.style.setProperty('--mx', px * 30 + 'px');
+				art.style.setProperty('--my', py * 30 + 'px');
+			});
+			art.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
+		}
+
+		// ---------- spotlight ----------
+		const spot = document.querySelector('[data-spotlight]');
+		if (spot) {
+			const move = (e) => {
+				const r = spot.getBoundingClientRect();
+				spot.style.setProperty('--sx', e.clientX - r.left + 'px');
+				spot.style.setProperty('--sy', e.clientY - r.top + 'px');
+				spot.classList.add('lit');
+			};
+			spot.addEventListener('pointermove', move);
+			spot.addEventListener('pointerdown', move);
+			spot.addEventListener('pointerleave', () => spot.classList.remove('lit'));
+		}
+
+		// ---------- size finder ----------
+		const finder = document.querySelector('[data-finder]');
+		const out = document.querySelector('[data-finder-out]');
+		finder.addEventListener('input', () => {
+			const v = parseFloat(finder.value);
+			document.querySelectorAll('[data-size-row]').forEach((r) => r.classList.remove('hit'));
+			if (!v) { out.textContent = 'Your size will show up here.'; return; }
+			const known = Object.entries(sizeChart).filter(([, m]) => m.chest);
+			if (!known.length) {
+				out.innerHTML = `Measurements are still being added. Message me your <b>${v} cm</b> on WhatsApp and I’ll match you.`;
+				return;
+			}
+			const best = known.reduce((a, b) => (Math.abs(b[1].chest - v) < Math.abs(a[1].chest - v) ? b : a));
+			out.innerHTML = `Your best match: <b>${best[0]}</b> (${best[1].chest} cm across).`;
+			document.querySelector(`[data-size-row="${best[0]}"]`).classList.add('hit');
+		});
+
+		// ---------- reveal on scroll ----------
+		const io = new IntersectionObserver((es) => es.forEach((en) => en.isIntersecting && en.target.classList.add('in')), { threshold: 0.15 });
+		document.querySelectorAll('.section-head, .card, .steps li, .spotlight, .tee-diagram, .faq-list, .care').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+	</script>
+</Base>
