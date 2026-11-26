@@ -356,12 +356,12 @@ dialog::backdrop { background: rgba(5, 3, 5, 0.75); backdrop-filter: blur(6px); 
 .chips legend a { font-weight: 400; color: var(--rose); font-size: 0.9rem; }
 .chips label { cursor: pointer; }
 .chips input { position: absolute; opacity: 0; pointer-events: none; }
-.chips span {
+.chips label span {
 	display: inline-block; padding: 0.5rem 0.95rem; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
 	background: var(--ink); border: 1px solid var(--line); transition: 0.2s;
 }
 .chips label:hover span { border-color: var(--paper-dim); }
-.chips input:checked + span { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.chips label input:checked + span { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .chips input:focus-visible + span { outline: 2px solid var(--rose); outline-offset: 2px; }
 .agree { display: flex; gap: 0.7rem; align-items: flex-start; cursor: pointer; font-size: 0.95rem; color: var(--paper-dim); }
 .agree input { width: 20px; height: 20px; accent-color: var(--rose); margin-top: 0.15rem; flex: none; }
@@ -371,21 +371,34 @@ dialog::backdrop { background: rgba(5, 3, 5, 0.75); backdrop-filter: blur(6px); 
 .form-hint.nudge { animation: nudge 0.4s; color: var(--rose); }
 .custom-form .small { margin: 0; text-align: center; }
 
-/* care */
-.care-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-.care-grid li {
-	padding: 1.6rem; border-radius: var(--r); background: var(--paper); color: var(--ink);
-	transition: transform 0.3s, box-shadow 0.3s;
-}
-.care-grid li:hover { transform: translateY(-5px) rotate(-0.6deg); box-shadow: 0 24px 50px -20px rgba(232, 51, 92, 0.45); }
-.care-grid h3 { margin: 0.6rem 0 0.3rem; font-size: 1.2rem; }
-.care-grid p { margin: 0; color: #4a3f45; font-size: 0.95rem; }
-.care-ic { width: 48px; height: 48px; fill: none; stroke: var(--blood); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-
 /* shop rules */
 .shop-rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; max-width: 820px; }
 .shop-rules li { padding: 0.9rem 1.2rem 0.9rem 2.6rem; position: relative; border-left: 2px solid var(--blood); background: var(--ink-2); border-radius: 0 12px 12px 0; color: var(--paper-dim); }
 .shop-rules li::before { content: '✦'; position: absolute; left: 1rem; color: var(--rose); }
+
+/* delivery */
+.deliv-section { padding-top: 0; }
+.deliv-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.deliv-grid li {
+	padding: 1.6rem; border-radius: var(--r); background: var(--ink-2); border: 1px solid var(--line);
+	transition: transform 0.3s, border-color 0.3s;
+}
+.deliv-grid li:hover { transform: translateY(-4px); border-color: rgba(232, 51, 92, 0.5); }
+.deliv-grid h3 { margin: 0.5rem 0 0.4rem; }
+.deliv-grid p { margin: 0; color: var(--paper-dim); font-size: 0.95rem; }
+.deliv-price { font: 800 1.3rem var(--display); color: var(--rose); }
+.legend-note { font-weight: 400; font-size: 0.85rem; color: var(--paper-dim); }
+.deliv-note { margin: -0.4rem 0 0; font-size: 0.88rem; color: var(--paper-dim); }
+.pd-deliv { margin-bottom: 1rem; display: grid; gap: 0.8rem; }
+
+/* care box (order panel + custom form) and FAQ care list */
+.care-box { padding: 1rem 1.2rem; border-radius: 14px; background: var(--paper); color: var(--ink); margin-bottom: 1rem; }
+.care-box-title { margin: 0 0 0.4rem; font: 800 1rem var(--display); color: var(--blood); }
+.care-box ul, .faq-care { margin: 0; padding-left: 1.1rem; font-size: 0.88rem; display: grid; gap: 0.2rem; }
+.care-box li { color: #4a3f45; }
+.care-box b, .faq-care b { color: inherit; }
+.faq-care { margin: 0 0 1.2rem; color: var(--paper-dim); font-size: 0.95rem; }
+.faq-care b { color: var(--paper); }
 
 /* ---------- mobile ---------- */
 @media (max-width: 1100px) {
@@ -397,12 +410,12 @@ dialog::backdrop { background: rgba(5, 3, 5, 0.75); backdrop-filter: blur(6px); 
 	.hero-art { order: -1; }
 	.grid { grid-template-columns: 1fr 1fr; }
 	.sizes-grid, .pd, .custom-grid { grid-template-columns: 1fr; }
-	.care-grid { grid-template-columns: 1fr 1fr; }
 	.nav-cta .btn-ghost { display: none; }
+	.deliv-grid { grid-template-columns: 1fr; }
 	.steps { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
-	.grid, .steps, .care-grid { grid-template-columns: 1fr; }
+	.grid, .steps { grid-template-columns: 1fr; }
 	.pd { padding: 1.2rem; }
 	.hero-facts { gap: 1.2rem; }
 }

@@ -7,7 +7,7 @@ export const shop = {
 	town: 'Witbank',
 	// KAY: your WhatsApp number in international form, no + or spaces (e.g. 27821234567).
 	// While it's empty, the order button opens WhatsApp and lets the buyer pick the contact.
-	whatsapp: '',
+	whatsapp: '27792184509', // 079 218 4509
 	currency: 'R',
 	price: 250, // draft price (NOTES.md), KAY to confirm
 	deposit: 125, // half deposit for pre-orders
@@ -45,6 +45,15 @@ export const sizeChart: Record<Size, { chest: number | null; length: number | nu
 	'2XL': { chest: null, length: null },
 };
 
+// ---------- Delivery (South Africa only) ----------
+// PAXI prices from paxi.co.za (standard bag, fits a folded tee), checked 2026-11-26.
+// Pudo: official price list couldn't be read online; R60 is the published "from" price. KAY: check in the Pudo app.
+export const delivery = [
+	{ id: 'collect', name: 'Collect in Witbank', price: 'Free', detail: 'Pick up your shirt in Witbank. I’ll message you when it’s ready.', msg: 'Collect in Witbank' },
+	{ id: 'pudo', name: 'Pudo locker', price: 'from about R60', detail: 'Sent to a Pudo locker near you (garages, malls). About 1 to 3 working days. The exact fee shows when I book it, and I’ll tell you before you pay.', msg: 'Pudo locker (I’ll send my nearest locker)' },
+	{ id: 'paxi', name: 'PEP store (PAXI)', price: 'R59.95 or R109.95', detail: 'Collect from any PEP store in South Africa. R59.95 takes 7 to 9 working days, R109.95 takes 3 to 5.', msg: 'PEP store / PAXI (I’ll send my nearest PEP)' },
+];
+
 // ---------- Shop rules (drop shirts) ----------
 // Your draft policies from NOTES.md (KAY to confirm wording).
 export const shopRules = [
@@ -53,7 +62,9 @@ export const shopRules = [
 	`Deposits can’t be refunded, because the shirt is bought and painted just for you.`,
 	`Pay by EFT or cash. Use your name as the reference. Shirts are handed over once the EFT shows in my account.`,
 	`Ready in about 7 days from your deposit. Allow 10 days for 3 or more shirts.`,
+	`We only take orders inside South Africa for now.`,
 	`Collect in Witbank within 30 days of my “it’s ready” message. After that the shirt goes up for sale and the deposit is kept.`,
+	`Anywhere else in South Africa: Pudo locker or PEP store (PAXI). The delivery fee is added on top, and the full amount is paid before it’s sent.`,
 	`Sizes can’t be swapped once the shirt is painted, so please check the size guide first.`,
 ];
 
@@ -69,7 +80,7 @@ export const custom = {
 export const customRules = [
 	{ t: 'Tell me your idea', d: 'Describe it, then send reference pictures in the WhatsApp chat. I’ll reply with a price and a date.' },
 	{ t: 'Choose your shirt and size', d: 'Pick the shirt colour, fit and size when you order. These can’t be changed once I start, so check the size guide first.' },
-	{ t: 'Deposit to start', d: 'A 50% deposit locks in your order. The rest is paid before you collect, or in full before a Pudo delivery.' },
+	{ t: 'Deposit to start', d: 'A 50% deposit locks in your order. The rest is paid before you collect, or in full (plus the delivery fee) before it’s sent by Pudo or PEP.' },
 	{ t: 'No refunds once ordered', d: 'Once your order is made, it can’t be cancelled or refunded. The shirt is bought and painted just for you.' },
 	{ t: 'Fan art yes, copies no', d: 'I can paint fan art of a character you love, drawn my way. I can’t copy official artwork from a show (screenshots, posters, covers) or brand logos. Your own OC, pet or idea works too.' },
 	{ t: 'Painted by hand', d: 'Small differences from the reference are part of a hand-painted shirt, not a mistake.' },
@@ -84,7 +95,9 @@ export const faq = [
 	{ q: 'What’s the difference between a drop shirt and a custom order?', a: 'Drop shirts are my own designs at a set price. A custom order is a new design made just for you, priced on its own.' },
 	{ q: 'Can you paint my favourite anime character?', a: 'Yes, as fan art: my own drawing of that character. I don’t copy official artwork from the show, like screenshots, posters or covers.' },
 	{ q: 'How do I pay?', a: 'EFT or cash. Use your name as the reference.' },
-	{ q: 'Do you deliver?', a: 'Witbank orders are collected. Middelburg and Gauteng orders go by Pudo locker: you pay the locker fee, and the full amount is paid before it’s sent.' },
+	{ q: 'Do you ship outside South Africa?', a: 'Not yet. Right now we only take orders inside South Africa.' },
+	{ q: 'How does delivery work, and what does it cost?', a: 'In Witbank you collect for free. Anywhere else in South Africa, choose a Pudo locker (from about R60, about 1 to 3 working days) or a PEP store with PAXI (R59.95 for 7 to 9 working days, or R109.95 for 3 to 5). The fee is added to your order, and the full amount is paid before it’s sent.' },
+	{ q: 'How do I look after my shirt?', a: 'CARE' },
 	{ q: 'How do I order?', a: 'Pick a design and size, then tap “Order on WhatsApp”. For something new, use the custom order form. Your message is written for you.' },
 ];
 

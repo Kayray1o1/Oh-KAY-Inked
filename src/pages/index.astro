@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { shop, products, sizeChart, shopRules, custom, customRules, faq, care } from '../shop';
+import { shop, products, sizeChart, shopRules, custom, customRules, faq, care, delivery } from '../shop';
 const p = products[0];
 const price = `${shop.currency}${shop.price}`;
 ---
@@ -16,7 +16,6 @@ const price = `${shop.currency}${shop.price}`;
 			<a href="#custom">Custom order</a>
 			<a href="#sizes">Size guide</a>
 			<a href="#made">How it’s made</a>
-			<a href="#care">Care</a>
 			<a href="#faq">FAQ</a>
 		</nav>
 		<div class="nav-cta">
@@ -128,6 +127,24 @@ const price = `${shop.currency}${shop.price}`;
 			</div>
 		</section>
 
+		<!-- DELIVERY -->
+		<section class="section deliv-section" id="delivery">
+			<div class="section-head">
+				<p class="eyebrow">Getting it to you</p>
+				<h2>Delivery in South Africa</h2>
+				<p>We only take orders inside South Africa for now. Delivery fees are added to your order, and posted orders are paid in full before they’re sent.</p>
+			</div>
+			<ul class="deliv-grid">
+				{delivery.map((d) => (
+					<li>
+						<span class="deliv-price">{d.price}</span>
+						<h3>{d.name}</h3>
+						<p>{d.detail}</p>
+					</li>
+				))}
+			</ul>
+		</section>
+
 		<!-- CUSTOM ORDER -->
 		<section id="custom" class="section custom">
 			<div class="section-head">
@@ -166,6 +183,15 @@ const price = `${shop.currency}${shop.price}`;
 						<legend>Where on the shirt</legend>
 						{custom.placements.map((c, i) => <label><input type="radio" name="place" value={c} checked={i === 0} /><span>{c}</span></label>)}
 					</fieldset>
+					<fieldset class="chips">
+						<legend>Delivery <span class="legend-note">South Africa only</span></legend>
+						{delivery.map((d, i) => <label><input type="radio" name="deliv" value={d.id} checked={i === 0} /><span>{d.name}</span></label>)}
+					</fieldset>
+					<p class="deliv-note" data-deliv-note>{delivery[0].detail}</p>
+					<div class="care-box">
+						<p class="care-box-title">Shirt care, before you order</p>
+						<ul>{care.map((c) => <li><b>{c.t}:</b> {c.d}</li>)}</ul>
+					</div>
 					<label class="agree">
 						<input type="checkbox" name="agree" />
 						<span>I’ve read the rules. I understand my order <b>can’t be refunded</b> once it’s made.</span>
@@ -246,31 +272,6 @@ const price = `${shop.currency}${shop.price}`;
 			</ol>
 		</section>
 
-		<!-- CARE -->
-		<section id="care" class="section care-section">
-			<div class="section-head">
-				<p class="eyebrow">Shirt care</p>
-				<h2>Keep your villain looking sharp</h2>
-				<p>Hand-painted shirts last longest with a little love. Every shirt comes with these steps.</p>
-			</div>
-			<ul class="care-grid">
-				{care.map((c) => (
-					<li>
-						<svg viewBox="0 0 48 48" aria-hidden="true" class="care-ic">
-							{c.icon === 'flip' && <><path d="M10 14l8-6h12l8 6-4 6-3-2v22H17V18l-3 2z" /><path d="M20 30h8M24 26v8" /></>}
-							{c.icon === 'cold' && <><path d="M8 16h32l-3 24H11z" /><path d="M24 22v12M19 25l10 6M29 25l-10 6" /></>}
-							{c.icon === 'nobleach' && <><path d="M24 8l18 32H6z" /><path d="M10 10l28 28" /></>}
-							{c.icon === 'nodry' && <><rect x="8" y="8" width="32" height="32" rx="3" /><circle cx="24" cy="24" r="10" /><path d="M10 10l28 28" /></>}
-							{c.icon === 'iron' && <><path d="M8 34h32c0-10-6-16-16-16h-6l-2 4" /><path d="M8 34l4-12h12" /><circle cx="24" cy="28" r="1.5" /></>}
-							{c.icon === 'nosoak' && <><path d="M8 16h32l-3 24H11z" /><path d="M12 24c4-3 8 3 12 0s8 3 12 0" /><path d="M10 10l28 28" /></>}
-						</svg>
-						<h3>{c.t}</h3>
-						<p>{c.d}</p>
-					</li>
-				))}
-			</ul>
-		</section>
-
 		<!-- SHOP RULES -->
 		<section id="rules" class="section">
 			<div class="section-head">
@@ -292,7 +293,9 @@ const price = `${shop.currency}${shop.price}`;
 				{faq.map((x) => (
 					<details>
 						<summary>{x.q}</summary>
-						<p>{x.a}</p>
+						{x.a === 'CARE'
+							? <ul class="faq-care">{care.map((c) => <li><b>{c.t}:</b> {c.d}</li>)}</ul>
+							: <p>{x.a}</p>}
 					</details>
 				))}
 			</div>
@@ -338,21 +341,32 @@ const price = `${shop.currency}${shop.price}`;
 						))}
 					</div>
 				</fieldset>
+				<div class="pd-deliv">
+					<fieldset class="chips">
+						<legend>Delivery <span class="legend-note">South Africa only</span></legend>
+						{delivery.map((d, i) => <label><input type="radio" name="pd-deliv" value={d.id} checked={i === 0} /><span>{d.name}</span></label>)}
+					</fieldset>
+					<p class="deliv-note" data-deliv-note>{delivery[0].detail}</p>
+				</div>
 				<div class="status" data-status>Pick a size to see when you can have it.</div>
+				<div class="care-box">
+						<p class="care-box-title">Shirt care, before you order</p>
+						<ul>{care.map((c) => <li><b>{c.t}:</b> {c.d}</li>)}</ul>
+					</div>
 				<a class="btn btn-wa disabled" data-order href="#" aria-disabled="true" target="_blank" rel="noopener">
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.2-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.2-3.6-.8-3-1.2-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .1 0 .7-.2 1.3Z"/></svg>
 					Order on WhatsApp
 				</a>
 				<ul class="pd-notes">
 					<li>Pay by EFT or cash</li>
-					<li>Collect in {shop.town}, or Pudo locker further away</li>
+					<li>Free collection in {shop.town}, or Pudo / PEP anywhere in SA</li>
 					<li>Painted by hand, so yours is one of a kind</li>
 				</ul>
 			</div>
 		</div>
 	</dialog>
 
-	<script is:inline define:vars={{ shop, product: p, sizeChart }}>
+	<script is:inline define:vars={{ shop, product: p, sizeChart, delivery }}>
 		// ---------- product panel ----------
 		const dlg = document.getElementById('dlg-' + product.id);
 		document.querySelectorAll('[data-open-product]').forEach((b) =>
@@ -387,23 +401,44 @@ const price = `${shop.currency}${shop.price}`;
 		host.addEventListener('pointerleave', () => host.classList.remove('zoom'));
 
 		// size + order
+		const dById = Object.fromEntries(delivery.map((d) => [d.id, d]));
+		const wireDeliv = (root, name) => {
+			const note = root.querySelector('[data-deliv-note]');
+			root.querySelectorAll(`input[name="${name}"]`).forEach((r) =>
+				r.addEventListener('change', () => { note.textContent = dById[r.value].detail; })
+			);
+		};
+		wireDeliv(dlg, 'pd-deliv');
+		wireDeliv(document.querySelector('[data-custom]'), 'deliv');
 		const status = dlg.querySelector('[data-status]');
 		const order = dlg.querySelector('[data-order]');
 		const R = shop.currency;
-		dlg.querySelectorAll('[data-size]').forEach((b) =>
-			b.addEventListener('click', () => {
-				dlg.querySelectorAll('[data-size]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-				const s = b.dataset.size;
+		let pickedSize = null;
+		const updateOrder = () => {
+				const s = pickedSize;
+				if (!s) return;
+				const d = dById[dlg.querySelector('input[name="pd-deliv"]:checked').value];
+				const posted = d.id !== 'collect';
 				const ready = (product.inStock[s] || 0) > 0;
 				status.innerHTML = ready
-					? `<b class="ok">Ready now.</b> Pay ${R}${shop.price} and it’s yours.`
-					: `<b>Pre-order.</b> Pay ${R}${shop.deposit} now, ${R}${shop.price - shop.deposit} when you collect. Ready in about 7 days.`;
-				const msg = `Hi Kay! I’d like to order the ${product.name} shirt in size ${s} (${ready ? 'ready now' : 'pre-order'}, ${R}${shop.price}).`;
+					? `<b class="ok">Ready now.</b> Pay ${R}${shop.price}${posted ? ` + delivery (${d.price})` : ''} and it’s yours.`
+					: posted
+						? `<b>Pre-order.</b> Ready in about 7 days. Pay ${R}${shop.price} + delivery (${d.price}) in full before it’s sent.`
+						: `<b>Pre-order.</b> Pay ${R}${shop.deposit} now, ${R}${shop.price - shop.deposit} when you collect. Ready in about 7 days.`;
+				const msg = `Hi Kay! I’d like to order the ${product.name} shirt in size ${s} (${ready ? 'ready now' : 'pre-order'}, ${R}${shop.price}).
+Delivery: ${d.msg}`;
 				order.href = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(msg)}`;
 				order.classList.remove('disabled');
 				order.removeAttribute('aria-disabled');
+		};
+		dlg.querySelectorAll('[data-size]').forEach((b) =>
+			b.addEventListener('click', () => {
+				dlg.querySelectorAll('[data-size]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+				pickedSize = b.dataset.size;
+				updateOrder();
 			})
 		);
+		dlg.querySelectorAll('input[name="pd-deliv"]').forEach((r) => r.addEventListener('change', updateOrder));
 		order.addEventListener('click', (e) => {
 			if (order.classList.contains('disabled')) { e.preventDefault(); status.classList.add('nudge'); setTimeout(() => status.classList.remove('nudge'), 500); }
 		});
@@ -481,6 +516,7 @@ const price = `${shop.currency}${shop.price}`;
 				`Idea: ${idea}`,
 				`Shirt: ${f.get('colour')}, ${f.get('fit')}, size ${f.get('size')}`,
 				`Placement: ${f.get('place')}`,
+				`Delivery: ${dById[f.get('deliv')].msg}`,
 				`I’ve read the rules and understand it can’t be refunded once the order is made.`,
 				`I’ll send reference pictures here.`,
 			].join('\n');
@@ -498,6 +534,6 @@ const price = `${shop.currency}${shop.price}`;
 
 		// ---------- reveal on scroll ----------
 		const io = new IntersectionObserver((es) => es.forEach((en) => en.isIntersecting && en.target.classList.add('in')), { threshold: 0.15 });
-		document.querySelectorAll('.section-head, .card, .steps li, .spotlight, .tee-diagram, .faq-list, .rules li, .custom-form, .care-grid li, .shop-rules').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+		document.querySelectorAll('.section-head, .card, .steps li, .spotlight, .tee-diagram, .faq-list, .rules li, .custom-form, .deliv-grid li, .shop-rules').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
 	</script>
 </Base>
