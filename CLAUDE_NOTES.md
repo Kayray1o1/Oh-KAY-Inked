@@ -38,3 +38,5 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 ## 2026-11-26 (round 5)
 - "Look into the ink" spotlight section REMOVED (Kay: too cheesy). Do not bring it back.
 - Petals are now a fixed page layer (z-index 40, under the nav) so they fall the whole way down the page.
+- FAQ: same-design shirts look very much alike (painted, not printed); drop shirts are cheaper than customs.
+- FAQ: "Why are the shirts white?" added (dark shirts don't show the paint well and tint its colours).

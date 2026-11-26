@@ -89,6 +89,7 @@ export const customRules = [
 // ---------- FAQ ----------
 export const faq = [
 	{ q: 'Is the design printed?', a: 'No. Each design is traced onto the shirt and then painted by hand. Shirts with the same design look very much alike, with only small differences from being painted.' },
+	{ q: 'Why are the shirts white?', a: 'Paint shows up best on white. On darker shirts the paint doesn’t stand out as well, and the shirt’s colour can tint the paint, so the colours don’t come out the way they were painted. White keeps every colour bright and true.' },
 	{ q: 'Will the paint wash out?', a: 'The paint is heat-set with an iron, so it’s made to last through washing. Follow the care steps below and it will stay bright for longer.' },
 	{ q: 'What if the paint peels?', a: 'If the paint peels or cracks within 14 days of normal washing, bring it back and I’ll fix or redo it. Worn, damaged or wrongly washed shirts can’t be swapped.' },
 	{ q: 'Will my shirt look exactly like the photo?', a: 'Very close. You get the same design, traced and painted the same way. Because it’s painted and not printed, small differences in the brushwork are normal.' },
