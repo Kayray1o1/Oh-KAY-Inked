@@ -34,3 +34,7 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 
 ## 2026-11-26 (round 4): better photos
 - Main shirt photo = DownloadsI.jpeg, close-up = Downloads\WhatsApp Image 2026-11-26 at 15.34.45.jpeg (Kay's better versions). Face detail re-cropped from the new close-up. Same filenames in public/images, so nothing else changed.
+
+## 2026-11-26 (round 5)
+- "Look into the ink" spotlight section REMOVED (Kay: too cheesy). Do not bring it back.
+- Petals are now a fixed page layer (z-index 40, under the nav) so they fall the whole way down the page.

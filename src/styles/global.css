@@ -126,7 +126,8 @@ h3 { font-size: 1.35rem; }
 }
 
 /* falling petals */
-.petals { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+/* fixed layer so petals keep falling while you scroll; under the nav, over the page */
+.petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
 .petals span {
 	position: absolute; top: -20px; left: calc(var(--i) * 11% + 3%);
 	width: 12px; height: 9px; border-radius: 70% 0 70% 0;
@@ -195,22 +196,6 @@ h3 { font-size: 1.35rem; }
 }
 .card-art:hover .frame { transform: rotate(-3deg) scale(1.04); }
 .kanji.big { font-size: 4.5rem; color: var(--ink); }
-
-/* spotlight */
-.spotlight {
-	position: relative; max-width: 560px; margin: 0 auto; border-radius: var(--r); overflow: hidden; cursor: none;
-	--sx: 50%; --sy: 50%; touch-action: none;
-}
-.spotlight img { width: 100%; filter: brightness(0.25) saturate(0.4); transition: filter 0.4s; }
-.spotlight::before {
-	content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-	background: url('/images/crimson-moon-print-closeup.jpg') center / 100% 100%;
-	-webkit-mask: radial-gradient(circle 120px at var(--sx) var(--sy), #000 55%, transparent 100%);
-	mask: radial-gradient(circle 120px at var(--sx) var(--sy), #000 55%, transparent 100%);
-	opacity: 0; transition: opacity 0.3s;
-}
-.spotlight.lit::before { opacity: 1; }
-.spotlight:not(.lit) img { filter: brightness(0.6) saturate(0.8); }
 
 /* size guide */
 .sizes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }

@@ -24,6 +24,10 @@ const price = `${shop.currency}${shop.price}`;
 		</div>
 	</header>
 
+	<div class="petals" aria-hidden="true">
+		{Array.from({ length: 9 }).map((_, i) => <span style={`--i:${i}`}></span>)}
+	</div>
+
 	<main>
 		<!-- HERO -->
 		<section class="hero">
@@ -48,9 +52,6 @@ const price = `${shop.currency}${shop.price}`;
 					<span class="glare" aria-hidden="true"></span>
 				</div>
 				<span class="sticker">Ready now: size S</span>
-			</div>
-			<div class="petals" aria-hidden="true">
-				{Array.from({ length: 9 }).map((_, i) => <span style={`--i:${i}`}></span>)}
 			</div>
 		</section>
 
@@ -203,18 +204,6 @@ const price = `${shop.currency}${shop.price}`;
 					</a>
 					<p class="small">Got reference pictures? Send them in the same WhatsApp chat.</p>
 				</form>
-			</div>
-		</section>
-
-		<!-- INK SPOTLIGHT -->
-		<section class="section spotlight-wrap">
-			<div class="section-head">
-				<p class="eyebrow">Up close</p>
-				<h2>Look into the ink</h2>
-				<p>Move your mouse (or finger) over the art to see the brushwork up close.</p>
-			</div>
-			<div class="spotlight" data-spotlight>
-				<img src={p.images[1].src} alt="The Crimson Moon print, lit up where you point" loading="lazy" />
 			</div>
 		</section>
 
@@ -460,20 +449,6 @@ Delivery: ${d.msg}`;
 			art.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
 		}
 
-		// ---------- spotlight ----------
-		const spot = document.querySelector('[data-spotlight]');
-		if (spot) {
-			const move = (e) => {
-				const r = spot.getBoundingClientRect();
-				spot.style.setProperty('--sx', e.clientX - r.left + 'px');
-				spot.style.setProperty('--sy', e.clientY - r.top + 'px');
-				spot.classList.add('lit');
-			};
-			spot.addEventListener('pointermove', move);
-			spot.addEventListener('pointerdown', move);
-			spot.addEventListener('pointerleave', () => spot.classList.remove('lit'));
-		}
-
 		// ---------- size finder ----------
 		const finder = document.querySelector('[data-finder]');
 		const out = document.querySelector('[data-finder-out]');
@@ -534,6 +509,6 @@ Delivery: ${d.msg}`;
 
 		// ---------- reveal on scroll ----------
 		const io = new IntersectionObserver((es) => es.forEach((en) => en.isIntersecting && en.target.classList.add('in')), { threshold: 0.15 });
-		document.querySelectorAll('.section-head, .card, .steps li, .spotlight, .tee-diagram, .faq-list, .rules li, .custom-form, .deliv-grid li, .shop-rules').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+		document.querySelectorAll('.section-head, .card, .steps li, .tee-diagram, .faq-list, .rules li, .custom-form, .deliv-grid li, .shop-rules').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
 	</script>
 </Base>
