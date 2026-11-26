@@ -31,3 +31,6 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 - Delivery prices (`delivery` in shop.ts): PAXI standard bag R59.95 (7-9 days) / R109.95 (3-5 days), from paxi.co.za. Pudo "from about R60": Courier Guy site blocks bots, NOT verified, Kay to check in the Pudo app.
 - New "Delivery in South Africa" section after the shop; delivery picker in product panel + custom form (goes into the WhatsApp message, changes the payment text).
 - Care: standalone section + "Keep your villain looking sharp" REMOVED (Kay's ask). Care list now shows in the product panel + custom form just before ordering, and as an FAQ ("How do I look after my shirt?").
+
+## 2026-11-26 (round 4): better photos
+- Main shirt photo = DownloadsI.jpeg, close-up = Downloads\WhatsApp Image 2026-11-26 at 15.34.45.jpeg (Kay's better versions). Face detail re-cropped from the new close-up. Same filenames in public/images, so nothing else changed.
