@@ -34,7 +34,7 @@ const price = `${shop.currency}${shop.price}`;
 			<div class="hero-text">
 				<p class="eyebrow"><span class="kanji" aria-hidden="true">墨</span> Drop 01 · Hot Villain line</p>
 				<h1>Wear the <span class="red">villain.</span></h1>
-				<p class="lede">{shop.tagline} Every shirt is made by one artist in {shop.town}, so no two come out the same.</p>
+				<p class="lede">{shop.tagline} Every shirt is painted by one artist in {shop.town}, not printed by a machine.</p>
 				<div class="hero-cta">
 					<button class="btn" data-open-product={p.id}>Shop Crimson Moon · {price}</button>
 					<a href="#custom" class="btn btn-ghost">✦ Custom order</a>
@@ -42,7 +42,7 @@ const price = `${shop.currency}${shop.price}`;
 				<ul class="hero-facts">
 					<li><strong>Hand</strong> painted</li>
 					<li><strong>Own</strong> characters</li>
-					<li><strong>1</strong> of a kind</li>
+					<li><strong>{price}</strong> drop shirts</li>
 				</ul>
 			</div>
 			<div class="hero-art">
@@ -58,7 +58,7 @@ const price = `${shop.currency}${shop.price}`;
 		<div class="marquee" aria-hidden="true">
 			<div class="track">
 				{Array.from({ length: 2 }).map(() => (
-					<span>Painted by hand ✦ Original anime characters ✦ Made in {shop.town} ✦ Pre-orders open ✦ No two alike ✦&nbsp;</span>
+					<span>Painted by hand ✦ Original anime characters ✦ Made in {shop.town} ✦ Pre-orders open ✦ Painted, not printed ✦&nbsp;</span>
 				))}
 			</div>
 		</div>
@@ -109,7 +109,7 @@ const price = `${shop.currency}${shop.price}`;
 						<span class="tag">Custom order</span>
 						<h3>Made just for you</h3>
 						<p>Your character, your idea, painted by hand.</p>
-						<div class="card-foot"><span class="price muted">Quoted</span><span class="link">Start →</span></div>
+						<div class="card-foot"><span class="price muted">From a quote</span><span class="link">Start →</span></div>
 					</div>
 				</a>
 
@@ -349,7 +349,7 @@ const price = `${shop.currency}${shop.price}`;
 				<ul class="pd-notes">
 					<li>Pay by EFT or cash</li>
 					<li>Free collection in {shop.town}, or Pudo / PEP anywhere in SA</li>
-					<li>Painted by hand, so yours is one of a kind</li>
+					<li>Painted by hand, not printed</li>
 				</ul>
 			</div>
 		</div>

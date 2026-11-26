@@ -75,7 +75,7 @@ export const custom = {
 	fits: ['Women’s fit', 'Men’s fit'],
 	placements: ['Front', 'Back', 'Front + back'],
 	sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL'],
-	priceNote: 'Every custom design is priced on its own. I’ll send you a quote before anything starts.',
+	priceNote: `Custom designs cost more than the ready-made drop designs (${shop.currency}${shop.price}), because each one is drawn from scratch. I’ll send you a quote before anything starts.`,
 };
 export const customRules = [
 	{ t: 'Tell me your idea', d: 'Describe it, then send reference pictures in the WhatsApp chat. I’ll reply with a price and a date.' },
@@ -88,11 +88,11 @@ export const customRules = [
 
 // ---------- FAQ ----------
 export const faq = [
-	{ q: 'Is the design printed?', a: 'No. Each design is traced onto the shirt and then painted by hand, so every shirt is one of a kind.' },
+	{ q: 'Is the design printed?', a: 'No. Each design is traced onto the shirt and then painted by hand. Shirts with the same design look very much alike, with only small differences from being painted.' },
 	{ q: 'Will the paint wash out?', a: 'The paint is heat-set with an iron, so it’s made to last through washing. Follow the care steps below and it will stay bright for longer.' },
 	{ q: 'What if the paint peels?', a: 'If the paint peels or cracks within 14 days of normal washing, bring it back and I’ll fix or redo it. Worn, damaged or wrongly washed shirts can’t be swapped.' },
-	{ q: 'Why does mine look a little different from the photo?', a: 'Every shirt is painted by hand, so small differences are normal. That’s what makes yours yours.' },
-	{ q: 'What’s the difference between a drop shirt and a custom order?', a: 'Drop shirts are my own designs at a set price. A custom order is a new design made just for you, priced on its own.' },
+	{ q: 'Will my shirt look exactly like the photo?', a: 'Very close. You get the same design, traced and painted the same way. Because it’s painted and not printed, small differences in the brushwork are normal.' },
+	{ q: 'Drop shirt or custom order: which is cheaper?', a: `Drop shirts are cheaper. They’re my ready-made designs at a set price (${shop.currency}${shop.price}). A custom order is a brand-new design drawn just for you, so it costs more and gets its own quote.` },
 	{ q: 'Can you paint my favourite anime character?', a: 'Yes, as fan art: my own drawing of that character. I don’t copy official artwork from the show, like screenshots, posters or covers.' },
 	{ q: 'How do I pay?', a: 'EFT or cash. Use your name as the reference.' },
 	{ q: 'Do you ship outside South Africa?', a: 'Not yet. Right now we only take orders inside South Africa.' },
