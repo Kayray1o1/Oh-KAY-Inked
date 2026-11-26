@@ -71,7 +71,7 @@ export const customRules = [
 	{ t: 'Choose your shirt and size', d: 'Pick the shirt colour, fit and size when you order. These can’t be changed once I start, so check the size guide first.' },
 	{ t: 'Deposit to start', d: 'A 50% deposit locks in your order. The rest is paid before you collect, or in full before a Pudo delivery.' },
 	{ t: 'No refunds once ordered', d: 'Once your order is made, it can’t be cancelled or refunded. The shirt is bought and painted just for you.' },
-	{ t: 'Original art only', d: 'I paint my own characters, or yours (your OC, your pet, your idea). I can’t copy official anime characters or brand logos.' },
+	{ t: 'Fan art yes, copies no', d: 'I can paint fan art of a character you love, drawn my way. I can’t copy official artwork from a show (screenshots, posters, covers) or brand logos. Your own OC, pet or idea works too.' },
 	{ t: 'Painted by hand', d: 'Small differences from the reference are part of a hand-painted shirt, not a mistake.' },
 ];
 
@@ -82,7 +82,7 @@ export const faq = [
 	{ q: 'What if the paint peels?', a: 'If the paint peels or cracks within 14 days of normal washing, bring it back and I’ll fix or redo it. Worn, damaged or wrongly washed shirts can’t be swapped.' },
 	{ q: 'Why does mine look a little different from the photo?', a: 'Every shirt is painted by hand, so small differences are normal. That’s what makes yours yours.' },
 	{ q: 'What’s the difference between a drop shirt and a custom order?', a: 'Drop shirts are my own designs at a set price. A custom order is a new design made just for you, priced on its own.' },
-	{ q: 'Can you paint my favourite anime character?', a: 'I don’t copy official characters. I can paint an original character in that style, or your own OC.' },
+	{ q: 'Can you paint my favourite anime character?', a: 'Yes, as fan art: my own drawing of that character. I don’t copy official artwork from the show, like screenshots, posters or covers.' },
 	{ q: 'How do I pay?', a: 'EFT or cash. Use your name as the reference.' },
 	{ q: 'Do you deliver?', a: 'Witbank orders are collected. Middelburg and Gauteng orders go by Pudo locker: you pay the locker fee, and the full amount is paid before it’s sent.' },
 	{ q: 'How do I order?', a: 'Pick a design and size, then tap “Order on WhatsApp”. For something new, use the custom order form. Your message is written for you.' },
