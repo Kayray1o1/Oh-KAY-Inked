@@ -45,44 +45,56 @@ export const sizeChart: Record<Size, { chest: number | null; length: number | nu
 	'2XL': { chest: null, length: null },
 };
 
+// ---------- Shop rules (drop shirts) ----------
 // Your draft policies from NOTES.md (KAY to confirm wording).
-export const policies = [
-	{
-		q: 'How do I order?',
-		a: 'Pick your design and size, then tap “Order on WhatsApp”. Your message is already written for you. I’ll reply to confirm.',
-	},
-	{
-		q: 'Ready-made vs pre-order',
-		a: `Shirts marked “Ready now” are already painted. Pay in full and it’s yours. Any other size is a pre-order: pay half (${shop.currency}${shop.deposit}) up front and the rest when you collect. Deposits can’t be refunded, because the shirt is bought and painted just for you.`,
-	},
-	{
-		q: 'How do I pay?',
-		a: 'EFT or cash. Use your name as the reference. Shirts are handed over once the EFT shows in my account.',
-	},
-	{
-		q: 'How long does it take?',
-		a: 'About 7 days from your deposit. Allow 10 days for 3 or more shirts.',
-	},
-	{
-		q: 'Collection and delivery',
-		a: `Collect in ${'Witbank'} within 30 days of my “it’s ready” message. Middelburg and Gauteng orders go by Pudo locker: you pay the locker fee, and the full amount is paid before it’s sent.`,
-	},
-	{
-		q: 'Why does mine look a little different?',
-		a: 'Every shirt is painted by hand, so small differences from the photos are normal. That’s what makes yours one of a kind.',
-	},
-	{
-		q: 'What if the paint peels?',
-		a: 'If the paint peels or cracks within 14 days of normal washing, bring it back and I’ll fix or redo it. Worn, damaged or wrongly washed shirts can’t be swapped.',
-	},
-	{
-		q: 'Can I swap sizes?',
-		a: 'Please check the size guide first. Sizes can’t be swapped once the shirt is painted.',
-	},
+export const shopRules = [
+	`Shirts marked “Ready now” are already painted. Pay in full and it’s yours.`,
+	`Any other size is a pre-order: pay half (${shop.currency}${shop.deposit}) up front and the rest when you collect.`,
+	`Deposits can’t be refunded, because the shirt is bought and painted just for you.`,
+	`Pay by EFT or cash. Use your name as the reference. Shirts are handed over once the EFT shows in my account.`,
+	`Ready in about 7 days from your deposit. Allow 10 days for 3 or more shirts.`,
+	`Collect in Witbank within 30 days of my “it’s ready” message. After that the shirt goes up for sale and the deposit is kept.`,
+	`Sizes can’t be swapped once the shirt is painted, so please check the size guide first.`,
 ];
 
+// ---------- Custom orders ----------
+// KAY: these are DRAFTS built from what you said (size, shirt, non-refundable). Change anything.
+export const custom = {
+	colours: ['White'], // KAY: add 'Black' here when you start doing black shirts
+	fits: ['Women’s fit', 'Men’s fit'],
+	placements: ['Front', 'Back', 'Front + back'],
+	sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL'],
+	priceNote: 'Every custom design is priced on its own. I’ll send you a quote before anything starts.',
+};
+export const customRules = [
+	{ t: 'Tell me your idea', d: 'Describe it, then send reference pictures in the WhatsApp chat. I’ll reply with a price and a date.' },
+	{ t: 'Choose your shirt and size', d: 'Pick the shirt colour, fit and size when you order. These can’t be changed once I start, so check the size guide first.' },
+	{ t: 'Deposit to start', d: 'A 50% deposit locks in your order. The rest is paid before you collect, or in full before a Pudo delivery.' },
+	{ t: 'No refunds once ordered', d: 'Once your order is made, it can’t be cancelled or refunded. The shirt is bought and painted just for you.' },
+	{ t: 'Original art only', d: 'I paint my own characters, or yours (your OC, your pet, your idea). I can’t copy official anime characters or brand logos.' },
+	{ t: 'Painted by hand', d: 'Small differences from the reference are part of a hand-painted shirt, not a mistake.' },
+];
+
+// ---------- FAQ ----------
+export const faq = [
+	{ q: 'Is the design printed?', a: 'No. Each design is traced onto the shirt and then painted by hand, so every shirt is one of a kind.' },
+	{ q: 'Will the paint wash out?', a: 'The paint is heat-set with an iron, so it’s made to last through washing. Follow the care steps below and it will stay bright for longer.' },
+	{ q: 'What if the paint peels?', a: 'If the paint peels or cracks within 14 days of normal washing, bring it back and I’ll fix or redo it. Worn, damaged or wrongly washed shirts can’t be swapped.' },
+	{ q: 'Why does mine look a little different from the photo?', a: 'Every shirt is painted by hand, so small differences are normal. That’s what makes yours yours.' },
+	{ q: 'What’s the difference between a drop shirt and a custom order?', a: 'Drop shirts are my own designs at a set price. A custom order is a new design made just for you, priced on its own.' },
+	{ q: 'Can you paint my favourite anime character?', a: 'I don’t copy official characters. I can paint an original character in that style, or your own OC.' },
+	{ q: 'How do I pay?', a: 'EFT or cash. Use your name as the reference.' },
+	{ q: 'Do you deliver?', a: 'Witbank orders are collected. Middelburg and Gauteng orders go by Pudo locker: you pay the locker fee, and the full amount is paid before it’s sent.' },
+	{ q: 'How do I order?', a: 'Pick a design and size, then tap “Order on WhatsApp”. For something new, use the custom order form. Your message is written for you.' },
+];
+
+// ---------- Care ----------
+// The first three are from your care card. KAY: check the rest against your paint bottle.
 export const care = [
-	'Wash inside-out in cold water',
-	'No bleach, no tumble dryer',
-	'Iron inside-out, never on the design',
+	{ icon: 'flip', t: 'Inside-out', d: 'Turn the shirt inside-out before every wash.' },
+	{ icon: 'cold', t: 'Cold wash', d: 'Wash in cold water, by hand or on a gentle cycle.' },
+	{ icon: 'nobleach', t: 'No bleach', d: 'No bleach and no strong stain removers on the design.' },
+	{ icon: 'nodry', t: 'No tumble dryer', d: 'Hang it to dry in the shade. Strong sun fades colours.' },
+	{ icon: 'iron', t: 'Iron inside-out', d: 'Iron on the back of the fabric, never straight on the paint.' },
+	{ icon: 'nosoak', t: 'Don’t soak', d: 'Don’t leave it soaking or scrub the painted part hard.' },
 ];

@@ -15,8 +15,13 @@ Product panel: 3 photos + hover magnifier, size buttons (S = ready, others = pre
 - [ ] WhatsApp number -> `shop.whatsapp`
 - [ ] Measure each Pep women's size flat (chest armpit-to-armpit, length shoulder-to-hem) -> `sizeChart`. Pep's online size guide couldn't be fetched 2026-11-26, no numbers invented.
 - [ ] Confirm R250 / R125 deposit and the policy wording
-- [ ] Check "How it's made" steps match how she really made the first shirt (it says stencil + fabric paint + iron heat-set, from NOTES.md)
 - [ ] Shop name check: Oh KAY Inked domain available?
 
 ## PICK UP HERE - 2026-11-26
 First design pass built and screenshot-checked (desktop + mobile, no console errors). Kay hasn't reviewed it yet.
+
+## 2026-11-26 (round 2): custom orders, FAQ, care, real process
+- Kay's real process: Design -> TRACE onto shirt -> HAND-PAINT the rest -> heat-set with iron. NOT stencils. Site updated.
+- Custom order: nav + hero button + shop card -> #custom section. 6 rules (draft) left, form right (name, idea, colour, fit, size, placement, must tick "can't be refunded"). Builds a WhatsApp message; button stays locked until idea + size + tick.
+- Sections now: Shop, Custom, Spotlight, Size guide, How it's made, Care (6 cards), Shop rules, FAQ (9 Qs). All text in src/shop.ts.
+- Waiting on Kay: custom rules wording (50% deposit? "original art only" rule? turnaround?), custom colours (only White for now), care items 4-6 were Claude's additions (shade dry, gentle cycle, no soak), check against her paint bottle.
