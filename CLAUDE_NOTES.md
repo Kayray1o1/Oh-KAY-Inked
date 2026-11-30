@@ -76,3 +76,7 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 
 ## Market notes (Kay's own research, 2026-11-30)
 - Few hand-painted anime shirt sellers in SA found. Could mean low competition or a small market: Kay thinks the market is large but unexplored. First sales will tell.
+
+## Hosting (2026-11-30)
+- GitHub repo: https://github.com/Kayray1o1/Oh-KAY-Inked (main). Netlify: new PROJECT under the kayraygaming account (Kay's call; same account as Oh KAY Gamers, separate project). Build `npm run build`, publish `dist`.
+- Domain bought: **ohkayinked.co.za** (GoDaddy, R102.35, 2026-11-30). Still to do: connect it in Netlify (Domain management) and set the GoDaddy DNS. Site goes public/marketed after shirt #3.
