@@ -73,6 +73,7 @@ export const delivery = [
 export const shopRules = [
 	`Shirts marked “Ready now” are already painted. Pay in full and it’s yours.`,
 	`Any other size is a pre-order: pay half (${shop.currency}${shop.deposit}) up front and the rest when you collect.`,
+	`Discounts: the normal price is ${shop.currency}${shop.price}. Ask about a discount for special occasions, for orders of 3 or more shirts, and for flawed shirts (a paint splash, spot or small error), which are marked down and shown honestly in the photos.`,
 	`Deposits can’t be refunded, because the shirt is bought and painted just for you.`,
 	`Pre-orders and custom orders can’t be refunded once the first payment is in, because I start working on your design straight away.`,
 	`Pay by EFT or cash. Use your name as the reference. Shirts are handed over once the EFT shows in my account.`,
@@ -110,6 +111,7 @@ export const faq = [
 	{ q: 'Will my shirt look exactly like the photo?', a: 'Very close. You get the same design, traced and painted the same way. Because it’s painted and not printed, small differences in the brushwork are normal.' },
 	{ q: 'Drop shirt or custom order: which is cheaper?', a: `Drop shirts are cheaper. They’re my ready-made designs at a set price (${shop.currency}${shop.price}). A custom order is a brand-new design drawn just for you, so it costs more and gets its own quote.` },
 	{ q: 'Can you paint my favourite anime character?', a: 'Yes, as fan art: my own drawing of that character. I don’t copy official artwork from the show, like screenshots, posters or covers.' },
+	{ q: 'Do you do discounts?', a: `The normal price is ${shop.currency}${shop.price}. I give discounts for special occasions, for orders of 3 or more shirts, and for flawed shirts: ones with a paint splash, a spot or a small error. Flawed shirts are marked down and the flaw is shown in the photos. Message me on WhatsApp to ask.` },
 	{ q: 'How do I pay?', a: 'EFT or cash. Use your name as the reference.' },
 	{ q: 'Do you ship outside South Africa?', a: 'Not yet. Right now we only take orders inside South Africa.' },
 	{ q: 'How does delivery work, and what does it cost?', a: 'In Witbank you collect for free. Anywhere else in South Africa, choose a Pudo locker (from about R60, about 1 to 3 working days) or a PEP store with PAXI (R59.95 for 7 to 9 working days, or R109.95 for 3 to 5). The fee is added to your order, and the full amount is paid before it’s sent.' },

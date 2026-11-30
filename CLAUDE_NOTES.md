@@ -62,3 +62,8 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 - **Facebook page**: Kay will make one for Oh KAY Inked (not started). Keep it in step with the site: same prices, size guide, delivery, rules. Fan-art caution: lead with original designs.
 - **WhatsApp catalogue**: build a solid one (WhatsApp Business catalogue). Each item: photos, name, price, sizes, ready-now vs pre-order, delivery options. Reuse text from `src/shop.ts` so prices never differ between site, Facebook and WhatsApp.
 - Whenever a price changes, update shop.ts first, then Facebook + the WhatsApp catalogue.
+
+## Pricing policy (Kay, 2026-11-30)
+- Official price = R250. Discounts for: special occasions, orders of ~3+ shirts, and FLAWED shirts (paint splashes, spots, errors).
+- So the R150 (small print, size S) and R200 (large L print with spots) shirts are discounted/flawed prices. Show flaws honestly in photos.
+- Exact discount amounts/percentages NOT decided: ask Kay before putting numbers on the site. Wording is in shopRules + FAQ ("Do you do discounts?") in shop.ts.
