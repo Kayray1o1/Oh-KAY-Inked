@@ -34,15 +34,16 @@ export const products = [
 	},
 ];
 
-// Size chart: measure YOUR shirt lying flat (see the drawing on the site).
-// Fill in cm numbers as you measure each size at Pep. null = not measured yet.
-export const sizeChart: Record<Size, { chest: number | null; length: number | null }> = {
-	XS: { chest: null, length: null },
-	S: { chest: null, length: null }, // KAY: measure the Small you painted first
-	M: { chest: null, length: null },
-	L: { chest: null, length: null },
-	XL: { chest: null, length: null },
-	'2XL': { chest: null, length: null },
+// Size chart: BODY measurements in cm ("to fit"), from the chart Kay gave 2026-11-30.
+// Each size covers two number sizes, so every measurement is [smallest, biggest].
+// XXS (22: bust 79, waist 61, hip 75) is in that chart too but isn't sold here.
+export const sizeChart: Record<Size, { nums: string; bust: [number, number]; waist: [number, number]; hip: [number, number] }> = {
+	XS: { nums: '24 / 26', bust: [81, 84], waist: [63, 64.5], hip: [88, 91] },
+	S: { nums: '28 / 30', bust: [87, 90], waist: [66.5, 68.5], hip: [94, 97] },
+	M: { nums: '32 / 34', bust: [92, 95], waist: [71, 74], hip: [100, 102] },
+	L: { nums: '36 / 38', bust: [99, 103], waist: [78, 82.5], hip: [106, 110] },
+	XL: { nums: '40 / 42', bust: [109, 114], waist: [95, 100.5], hip: [120, 125] },
+	'2XL': { nums: '44 / 46', bust: [120, 125], waist: [106, 112], hip: [130, 135] },
 };
 
 // ---------- Delivery (South Africa only) ----------

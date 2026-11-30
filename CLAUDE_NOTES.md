@@ -12,7 +12,8 @@ Hero (tilting shirt photo, moon glow, falling petals) -> marquee -> Shop (Crimso
 Product panel: 3 photos + hover magnifier, size buttons (S = ready, others = pre-order w/ deposit), "Order on WhatsApp" builds a pre-written message.
 
 ## Waiting on Kay
-- [ ] Measure each Pep women's size flat (chest armpit-to-armpit, length shoulder-to-hem) -> `sizeChart`. Pep's online size guide couldn't be fetched 2026-11-26, no numbers invented.
+- [x] Size chart: DONE 2026-11-30 from Kay's body-measurement chart (see below).
+- [ ] XXS row in Kay's chart says hip 75 (XS is 88): probably a typo, check. XXS isn't sold on the site anyway.
 - [ ] Confirm R250 / R125 deposit and the policy wording
 - [ ] Shop name check: Oh KAY Inked domain available?
 
@@ -40,3 +41,8 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 - Petals are now a fixed page layer (z-index 40, under the nav) so they fall the whole way down the page.
 - FAQ: same-design shirts look very much alike (painted, not printed); drop shirts are cheaper than customs.
 - FAQ: "Why are the shirts white?" added (dark shirts don't show the paint well and tint its colours).
+
+## 2026-11-30: real size chart
+- Kay pasted the body ('to fit') chart: bust/waist/hip cm, each letter size = two number sizes (XS 24/26 ... 2XL 44/46). Now in `sizeChart` (shop.ts) as [min, max] ranges.
+- Size guide changed from 'measure a flat shirt' to 'measure yourself': body drawing (bust/waist/hips), finder takes BUST cm, between sizes = go up, outside XS-2XL = message on WhatsApp.
+- Kay hasn't reviewed it yet.
