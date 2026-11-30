@@ -27,11 +27,13 @@ export const products = [
 			{ src: '/images/crimson-moon-white-tee.jpg', alt: 'White T-shirt with the Crimson Moon vampire design on the front' },
 			{ src: '/images/crimson-moon-print-closeup.jpg', alt: 'Close-up of the full Crimson Moon print' },
 			{ src: '/images/crimson-moon-face-detail.jpg', alt: 'Detail of the vampire’s face and red eyes' },
+			{ src: '/images/crimson-moon-L-white-tee.jpg', alt: 'Size L Crimson Moon shirt, bigger print. Small paint spots on the left sleeve and side are visible' },
+			{ src: '/images/crimson-moon-L-print-closeup.jpg', alt: 'Close-up of the bigger size L Crimson Moon print' },
 		],
 		// Sizes you have ready to go right now. Everything else is a pre-order.
-		inStock: { S: 1 } as Partial<Record<Size, number>>,
+		inStock: { S: 1, L: 1 } as Partial<Record<Size, number>>,
 		// Special price for the ready-now shirt in that size ONLY (smaller, first print). Every other size uses shop.price.
-		readyPrice: { S: 150 } as Partial<Record<Size, number>>,
+		readyPrice: { S: 150, L: 200 } as Partial<Record<Size, number>>,
 		sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL'] as Size[],
 	},
 ];

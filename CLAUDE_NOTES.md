@@ -81,3 +81,8 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 - GitHub repo: https://github.com/Kayray1o1/Oh-KAY-Inked (main). Netlify: new PROJECT under the kayraygaming account (Kay's call; same account as Oh KAY Gamers, separate project). Build `npm run build`, publish `dist`.
 - Domain bought: **ohkayinked.co.za** (GoDaddy, R102.35, 2026-11-30). Still to do: connect it in Netlify (Domain management) and set the GoDaddy DNS. Site goes public/marketed after shirt #3.
 - 2026-11-30: ohkayinked.co.za is LIVE on Netlify (Kay confirmed). GoDaddy "Idle" status is harmless (no GoDaddy product attached); never click Connect.
+
+## 2026-12-01: Large R200 shirt added
+- Crimson Moon now has size L ready now at R200 (`inStock.L`, `readyPrice.L` in shop.ts). Women's fit Pep "Originals" L (36/38), bigger print, paint spots/flaws.
+- 2 new gallery photos (crimson-moon-L-*.jpg, from Pictures\Anime shirts). Build passes. NOT pushed yet (push = live on Netlify), waiting on Kay.
+- TODO: visible flaw note on the panel (alt text isn't visible); Kay to check the photos are in the right order.
