@@ -437,8 +437,8 @@ const fromPrice = lowest < shop.price ? `from ${shop.currency}${lowest}` : price
 				status.innerHTML = ready
 					? `<b class="ok">Ready now.</b> Pay ${R}${cost}${posted ? ` + delivery (${d.price})` : ''} and it’s yours.`
 					: posted
-						? `<b>Pre-order.</b> Ready in about 7 days. Pay ${R}${shop.price} + delivery (${d.price}) in full before it’s sent.`
-						: `<b>Pre-order.</b> Pay ${R}${shop.deposit} now, ${R}${shop.price - shop.deposit} when you collect. Ready in about 7 days.`;
+						? `<b>Not in stock right now.</b> This size/design will be made once you order it. Ready in about 7 days. Pay ${R}${shop.price} + delivery (${d.price}) in full before it’s sent.`
+						: `<b>Not in stock right now.</b> This size/design will be made once you order it. Pay ${R}${shop.deposit} now, ${R}${shop.price - shop.deposit} when you collect. Ready in about 7 days.`;
 				const msg = `Hi Kay! I’d like to order the ${product.name} shirt in size ${s} (${ready ? 'ready now' : 'pre-order'}, ${R}${cost}).
 Delivery: ${d.msg}`;
 				order.href = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(msg)}`;
@@ -449,6 +449,8 @@ Delivery: ${d.msg}`;
 			b.addEventListener('click', () => {
 				dlg.querySelectorAll('[data-size]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
 				pickedSize = b.dataset.size;
+				const idx = product.sizeImage[pickedSize];
+				if (idx !== undefined) dlg.querySelectorAll('[data-thumb]')[idx].click();
 				updateOrder();
 			})
 		);

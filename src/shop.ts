@@ -34,6 +34,8 @@ export const products = [
 		inStock: { S: 1, L: 1 } as Partial<Record<Size, number>>,
 		// Special price for the ready-now shirt in that size ONLY (smaller, first print). Every other size uses shop.price.
 		readyPrice: { S: 150, L: 200 } as Partial<Record<Size, number>>,
+		// Which gallery photo (index into images) shows when that ready-now size is clicked.
+		sizeImage: { S: 0, L: 3 } as Partial<Record<Size, number>>,
 		sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL'] as Size[],
 	},
 ];

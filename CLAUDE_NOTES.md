@@ -87,3 +87,4 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 - 2 new gallery photos (crimson-moon-L-*.jpg, from Pictures\Anime shirts). Build passes. NOT pushed yet (push = live on Netlify), waiting on Kay.
 - TODO: visible flaw note on the panel (alt text isn't visible); Kay to check the photos are in the right order.
 - Kay: the hem corners were marked by accident, she painted them into the design (alt text updated). Still disclose the flaw/marks honestly; she calls the R200 price for the flawed L.
+- 2026-12-01: clicking S/L in the panel swaps the main photo (`sizeImage` in shop.ts); other sizes keep the photo and say 'Not in stock right now. This size/design will be made once you order it.'
