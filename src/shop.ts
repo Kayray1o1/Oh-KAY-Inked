@@ -98,7 +98,7 @@ export const customRules = [
 	{ t: 'Choose your shirt and size', d: 'Pick the shirt colour, fit and size when you order. These can’t be changed once I start, so check the size guide first.' },
 	{ t: 'Deposit to start', d: 'A 50% deposit locks in your order. The rest is paid before you collect, or in full (plus the delivery fee) before it’s sent by Pudo or PEP.' },
 	{ t: 'No refunds once ordered', d: 'Once your order is made, it can’t be cancelled or refunded. The shirt is bought and painted just for you.' },
-	{ t: 'Fan art yes, copies no', d: 'I can paint fan art of a character you love, drawn my way. I can’t copy official artwork from a show (screenshots, posters, covers) or brand logos. Your own OC, pet or idea works too.' },
+	{ t: 'Fan art yes, copies no', d: 'I can paint fan art of a character you love, drawn my way. I can’t copy official artwork from a show (screenshots, posters, covers) or brand logos. But feel free to send those images as inspiration pics. Your own OC, pet or idea works too.' },
 	{ t: 'Painted by hand', d: 'Small differences from the reference are part of a hand-painted shirt, not a mistake.' },
 ];
 
@@ -110,7 +110,7 @@ export const faq = [
 	{ q: 'What if the paint peels?', a: 'If the paint peels or cracks within 14 days of normal washing, bring it back and I’ll fix or redo it. Worn, damaged or wrongly washed shirts can’t be swapped.' },
 	{ q: 'Will my shirt look exactly like the photo?', a: 'Very close. You get the same design, traced and painted the same way. Because it’s painted and not printed, small differences in the brushwork are normal.' },
 	{ q: 'Drop shirt or custom order: which is cheaper?', a: `Drop shirts are cheaper. They’re my ready-made designs at a set price (${shop.currency}${shop.price}). A custom order is a brand-new design drawn just for you, so it costs more and gets its own quote.` },
-	{ q: 'Can you paint my favourite anime character?', a: 'Yes, as fan art: my own drawing of that character. I don’t copy official artwork from the show, like screenshots, posters or covers.' },
+	{ q: 'Can you paint my favourite anime character?', a: 'Yes, as fan art: my own drawing of that character. I can’t copy official artwork from the show, like screenshots, posters, covers or brand logos. But feel free to send those images as inspiration pics.' },
 	{ q: 'Do you do discounts?', a: `The normal price is ${shop.currency}${shop.price}. I give discounts for special occasions, for orders of 3 or more shirts, and for flawed shirts: ones with a paint splash, a spot or a small error. Flawed shirts are marked down and the flaw is shown in the photos. Message me on WhatsApp to ask.` },
 	{ q: 'How do I pay?', a: 'EFT or cash. Use your name as the reference.' },
 	{ q: 'Do you ship outside South Africa?', a: 'Not yet. Right now we only take orders inside South Africa.' },
