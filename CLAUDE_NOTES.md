@@ -67,3 +67,12 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 - Official price = R250. Discounts for: special occasions, orders of ~3+ shirts, and FLAWED shirts (paint splashes, spots, errors).
 - So the R150 (small print, size S) and R200 (large L print with spots) shirts are discounted/flawed prices. Show flaws honestly in photos.
 - Exact discount amounts/percentages NOT decided: ask Kay before putting numbers on the site. Wording is in shopRules + FAQ ("Do you do discounts?") in shop.ts.
+
+## Payments (2026-11-30)
+- Decision: keep "EFT or cash" only for now. Site text unchanged.
+- Yoco looked like it wants a card machine at sign-up (Kay's reading, not verified), and it has no instant EFT. Don't buy hardware before the first sales.
+- Later, when orders come in: look at PayFast (most methods, no monthly fee) or Ozow (instant EFT, lowest fees) for links sent on WhatsApp. Fee figures from blogs disagree: check each provider's own pricing page. Check what sign-up needs (ID, business bank account).
+- If card/EFT links are added, update shopRules + the "How do I pay?" FAQ in shop.ts.
+
+## Market notes (Kay's own research, 2026-11-30)
+- Few hand-painted anime shirt sellers in SA found. Could mean low competition or a small market: Kay thinks the market is large but unexplored. First sales will tell.
