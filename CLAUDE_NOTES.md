@@ -86,3 +86,4 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 - Crimson Moon now has size L ready now at R200 (`inStock.L`, `readyPrice.L` in shop.ts). Women's fit Pep "Originals" L (36/38), bigger print, paint spots/flaws.
 - 2 new gallery photos (crimson-moon-L-*.jpg, from Pictures\Anime shirts). Build passes. NOT pushed yet (push = live on Netlify), waiting on Kay.
 - TODO: visible flaw note on the panel (alt text isn't visible); Kay to check the photos are in the right order.
+- Kay: the hem corners were marked by accident, she painted them into the design (alt text updated). Still disclose the flaw/marks honestly; she calls the R200 price for the flawed L.
