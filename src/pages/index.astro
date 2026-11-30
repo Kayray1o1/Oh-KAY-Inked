@@ -53,7 +53,7 @@ const fromPrice = lowest < shop.price ? `from ${shop.currency}${lowest}` : price
 					<img src={p.images[3].src} alt={p.images[3].alt} width="1066" height="1600" />
 					<span class="glare" aria-hidden="true"></span>
 				</div>
-				<span class="sticker">Ready now: sizes S &amp; L</span>
+				<span class="sticker">Ready now: only 1 of each left</span>
 			</div>
 		</section>
 
@@ -82,7 +82,7 @@ const fromPrice = lowest < shop.price ? `from ${shop.currency}${lowest}` : price
 						<span class="tag">{p.line}</span>
 						<h3>{p.name}</h3>
 						<p>{p.blank}</p>
-						<div class="card-foot"><span class="price">{fromPrice}</span><span class="link">View →</span></div>
+						<div class="card-foot"><span class="price">{fromPrice}</span><span class="link">Only 1 left in S and L →</span></div>
 					</div>
 				</button>
 
@@ -348,7 +348,7 @@ const fromPrice = lowest < shop.price ? `from ${shop.currency}${lowest}` : price
 					<div class="size-btns">
 						{p.sizes.map((s) => (
 							<button type="button" class={p.inStock[s] ? 'sz ready' : 'sz'} data-size={s} aria-pressed="false">
-								{s}{p.inStock[s] ? <i>ready</i> : null}
+								{s}{p.inStock[s] ? <i>{p.inStock[s] === 1 ? '1 left' : 'ready'}</i> : null}
 							</button>
 						))}
 					</div>
@@ -435,7 +435,7 @@ const fromPrice = lowest < shop.price ? `from ${shop.currency}${lowest}` : price
 				const cost = (ready && product.readyPrice[s]) || shop.price;
 				dlg.querySelector('[data-price]').textContent = R + cost;
 				status.innerHTML = ready
-					? `<b class="ok">Ready now.</b> Pay ${R}${cost}${posted ? ` + delivery (${d.price})` : ''} and it’s yours.`
+					? `<b class="ok">Ready now. Only ${product.inStock[s]} left in this size.</b> It’s already painted, a one-off. Pay ${R}${cost}${posted ? ` + delivery (${d.price})` : ''} and it’s yours. When it’s gone, the next one is made to order.`
 					: posted
 						? `<b>Not in stock right now.</b> This size/design will be made once you order it. Ready in about 7 days. Pay ${R}${shop.price} + delivery (${d.price}) in full before it’s sent.`
 						: `<b>Not in stock right now.</b> This size/design will be made once you order it. Pay ${R}${shop.deposit} now, ${R}${shop.price - shop.deposit} when you collect. Ready in about 7 days.`;

@@ -88,3 +88,4 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 - TODO: visible flaw note on the panel (alt text isn't visible); Kay to check the photos are in the right order.
 - Kay: the hem corners were marked by accident, she painted them into the design (alt text updated). Still disclose the flaw/marks honestly; she calls the R200 price for the flawed L.
 - 2026-12-01: clicking S/L in the panel swaps the main photo (`sizeImage` in shop.ts); other sizes keep the photo and say 'Not in stock right now. This size/design will be made once you order it.'
+- 2026-12-01: scarcity copy added (hero sticker, card link, size buttons '1 left', status line). Size buttons + status read inStock counts; the hero sticker and card link are HARDCODED text, update them when stock changes.
