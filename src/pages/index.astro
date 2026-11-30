@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import { shop, products, sizeChart, shopRules, custom, customRules, faq, care, delivery } from '../shop';
+import { shop, products, sizeChart, menSizeChart, shopRules, custom, customRules, faq, care, delivery } from '../shop';
 const p = products[0];
 const price = `${shop.currency}${shop.price}`;
+const lowest = Math.min(shop.price, ...Object.values(p.readyPrice));
+const fromPrice = lowest < shop.price ? `from ${shop.currency}${lowest}` : price;
 ---
 <Base>
 	<!-- NAV -->
@@ -33,10 +35,10 @@ const price = `${shop.currency}${shop.price}`;
 		<section class="hero">
 			<div class="hero-text">
 				<p class="eyebrow"><span class="kanji" aria-hidden="true">墨</span> Drop 01 · Hot Villain line</p>
-				<h1>Wear the <span class="red">villain.</span></h1>
-				<p class="lede">{shop.tagline} Every shirt is painted by one artist in {shop.town}, not printed by a machine.</p>
+				<h1>Anime Designs: For <span class="red">YOU</span></h1>
+				<p class="lede">Original anime art and fan art. Hand-painted, not printed.</p>
 				<div class="hero-cta">
-					<button class="btn" data-open-product={p.id}>Shop Crimson Moon · {price}</button>
+					<button class="btn" data-open-product={p.id}>Shop Crimson Moon · {fromPrice}</button>
 					<a href="#custom" class="btn btn-ghost">✦ Custom order</a>
 				</div>
 				<ul class="hero-facts">
@@ -80,7 +82,7 @@ const price = `${shop.currency}${shop.price}`;
 						<span class="tag">{p.line}</span>
 						<h3>{p.name}</h3>
 						<p>{p.blank}</p>
-						<div class="card-foot"><span class="price">{price}</span><span class="link">View →</span></div>
+						<div class="card-foot"><span class="price">{fromPrice}</span><span class="link">View →</span></div>
 					</div>
 				</button>
 
@@ -212,7 +214,7 @@ const price = `${shop.currency}${shop.price}`;
 			<div class="section-head">
 				<p class="eyebrow">Size guide</p>
 				<h2>Find your fit</h2>
-				<p>Grab a tape measure and measure yourself like the drawing. Then type your bust size in.</p>
+				<p>Grab a tape measure and measure yourself like the drawing. Then type your bust or chest size in. Both the women’s and men’s tables light up.</p>
 			</div>
 			<div class="sizes-grid">
 				<figure class="tee-diagram">
@@ -229,7 +231,7 @@ const price = `${shop.currency}${shop.price}`;
 				</figure>
 				<div>
 					<label class="finder">
-						<span>My bust (cm)</span>
+						<span>My bust / chest (cm)</span>
 						<input type="number" inputmode="decimal" min="50" max="160" placeholder="e.g. 90" data-finder />
 					</label>
 					<p class="finder-out" data-finder-out aria-live="polite">Your size will show up here.</p>
@@ -247,7 +249,22 @@ const price = `${shop.currency}${shop.price}`;
 						</tbody>
 					</table>
 					<p class="small">All sizes in cm, measured on your body (not the shirt).</p>
-					<p class="small">Blank tees are women’s fit, from Pep. Between sizes? Go one up for a looser fit.</p>
+					<p class="small">Women’s fit tees are from Pep. Between sizes? Go one up for a looser fit.</p>
+					<h3>Men’s fit</h3>
+					<table class="chart">
+						<thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Hips</th></tr></thead>
+						<tbody>
+							{Object.entries(menSizeChart).map(([s, m]) => (
+								<tr data-men-row={s}>
+									<td>{s} <span class="small">({m.nums})</span></td>
+									<td>{m.chest[0]}–{m.chest[1]}</td>
+									<td>{m.waist[0]}–{m.waist[1]}</td>
+									<td>{m.hip[0]}–{m.hip[1]}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+					<p class="small">Men’s sizes are from Pep’s men’s size guide, in cm on your body. Between sizes? Go one up.</p>
 				</div>
 			</div>
 		</section>
@@ -323,7 +340,8 @@ const price = `${shop.currency}${shop.price}`;
 			<div class="pd-info">
 				<span class="tag">{p.line}</span>
 				<h2 id="pd-title">{p.name}</h2>
-				<p class="price big">{price}</p>
+				<p class="price big" data-price>{price}</p>
+					<p class="small">{Object.entries(p.readyPrice).map(([sz, v]) => `Size ${sz}, ready now: ${shop.currency}${v}. `).join('')}Other sizes are pre-orders at {price}.</p>
 				<p>{p.blurb}</p>
 				<fieldset class="size-pick">
 					<legend>Size <a href="#sizes" data-close>size guide</a></legend>
@@ -360,7 +378,7 @@ const price = `${shop.currency}${shop.price}`;
 		</div>
 	</dialog>
 
-	<script is:inline define:vars={{ shop, product: p, sizeChart, delivery }}>
+	<script is:inline define:vars={{ shop, product: p, sizeChart, menSizeChart, delivery }}>
 		// ---------- product panel ----------
 		const dlg = document.getElementById('dlg-' + product.id);
 		document.querySelectorAll('[data-open-product]').forEach((b) =>
@@ -414,12 +432,14 @@ const price = `${shop.currency}${shop.price}`;
 				const d = dById[dlg.querySelector('input[name="pd-deliv"]:checked').value];
 				const posted = d.id !== 'collect';
 				const ready = (product.inStock[s] || 0) > 0;
+				const cost = (ready && product.readyPrice[s]) || shop.price;
+				dlg.querySelector('[data-price]').textContent = R + cost;
 				status.innerHTML = ready
-					? `<b class="ok">Ready now.</b> Pay ${R}${shop.price}${posted ? ` + delivery (${d.price})` : ''} and it’s yours.`
+					? `<b class="ok">Ready now.</b> Pay ${R}${cost}${posted ? ` + delivery (${d.price})` : ''} and it’s yours.`
 					: posted
 						? `<b>Pre-order.</b> Ready in about 7 days. Pay ${R}${shop.price} + delivery (${d.price}) in full before it’s sent.`
 						: `<b>Pre-order.</b> Pay ${R}${shop.deposit} now, ${R}${shop.price - shop.deposit} when you collect. Ready in about 7 days.`;
-				const msg = `Hi Kay! I’d like to order the ${product.name} shirt in size ${s} (${ready ? 'ready now' : 'pre-order'}, ${R}${shop.price}).
+				const msg = `Hi Kay! I’d like to order the ${product.name} shirt in size ${s} (${ready ? 'ready now' : 'pre-order'}, ${R}${cost}).
 Delivery: ${d.msg}`;
 				order.href = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(msg)}`;
 				order.classList.remove('disabled');
@@ -459,24 +479,22 @@ Delivery: ${d.msg}`;
 		const out = document.querySelector('[data-finder-out]');
 		finder.addEventListener('input', () => {
 			const v = parseFloat(finder.value);
-			document.querySelectorAll('[data-size-row]').forEach((r) => r.classList.remove('hit'));
+			document.querySelectorAll('[data-size-row],[data-men-row]').forEach((r) => r.classList.remove('hit'));
 			if (!v) { out.textContent = 'Your size will show up here.'; return; }
-			const rows = Object.entries(sizeChart);
-			// First size whose biggest bust fits you. Between two sizes = the bigger one.
-			const best = rows.find(([, m]) => v <= m.bust[1]);
-			if (!best) {
-				out.innerHTML = `That’s bigger than our biggest size. Message me your <b>${v} cm</b> on WhatsApp and we’ll sort it out.`;
-				return;
-			}
-			if (v < rows[0][1].bust[0]) {
-				out.innerHTML = `That’s smaller than our smallest size (XS). Message me on WhatsApp and we’ll sort it out.`;
-				return;
-			}
-			const [s, m] = best;
-			out.innerHTML = v >= m.bust[0]
-				? `Your size: <b>${s}</b> (bust ${m.bust[0]}–${m.bust[1]} cm).`
-				: `You’re between sizes, so go up to <b>${s}</b> (bust ${m.bust[0]}–${m.bust[1]} cm).`;
-			document.querySelector(`[data-size-row="${s}"]`).classList.add('hit');
+			// First size whose biggest measurement fits you. Between two sizes = the bigger one.
+			const lookup = (chart, key, attr, label) => {
+				const rows = Object.entries(chart);
+				const best = rows.find(([, m]) => v <= m[key][1]);
+				if (!best) return `<b>${label}:</b> bigger than our biggest size. Message me your ${v} cm on WhatsApp.`;
+				if (v < rows[0][1][key][0]) return `<b>${label}:</b> smaller than our smallest size (${rows[0][0]}). Message me on WhatsApp.`;
+				const [s, m] = best;
+				document.querySelector(`[${attr}="${s}"]`).classList.add('hit');
+				const range = `${m[key][0]}–${m[key][1]} cm`;
+				return v >= m[key][0]
+					? `<b>${label}:</b> size <b>${s}</b> (${key} ${range}).`
+					: `<b>${label}:</b> between sizes, so go up to <b>${s}</b> (${key} ${range}).`;
+			};
+			out.innerHTML = lookup(sizeChart, 'bust', 'data-size-row', 'Women’s fit') + '<br>' + lookup(menSizeChart, 'chest', 'data-men-row', 'Men’s fit');
 		});
 
 		// ---------- custom order ----------

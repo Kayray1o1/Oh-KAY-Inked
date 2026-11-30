@@ -30,6 +30,8 @@ export const products = [
 		],
 		// Sizes you have ready to go right now. Everything else is a pre-order.
 		inStock: { S: 1 } as Partial<Record<Size, number>>,
+		// Special price for the ready-now shirt in that size ONLY (smaller, first print). Every other size uses shop.price.
+		readyPrice: { S: 150 } as Partial<Record<Size, number>>,
 		sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL'] as Size[],
 	},
 ];
@@ -44,6 +46,17 @@ export const sizeChart: Record<Size, { nums: string; bust: [number, number]; wai
 	L: { nums: '36 / 38', bust: [99, 103], waist: [78, 82.5], hip: [106, 110] },
 	XL: { nums: '40 / 42', bust: [109, 114], waist: [95, 100.5], hip: [120, 125] },
 	'2XL': { nums: '44 / 46', bust: [120, 125], waist: [106, 112], hip: [130, 135] },
+};
+
+// Men's chart: Pep "Mens outerwear & sleepwear" size guide, pasted by Kay 2026-11-30.
+// Body measurements in cm, [smallest, biggest]. Each size covers two number sizes.
+export const menSizeChart: Record<string, { nums: string; chest: [number, number]; waist: [number, number]; hip: [number, number] }> = {
+	XS: { nums: '28 / 29', chest: [72, 77], waist: [71, 74], hip: [86.5, 89] },
+	S: { nums: '30 / 31', chest: [82, 87], waist: [76, 79], hip: [91.5, 94] },
+	M: { nums: '32 / 34', chest: [92, 97], waist: [81, 87], hip: [96.5, 101.5] },
+	L: { nums: '36 / 38', chest: [102, 107], waist: [92, 97], hip: [106.5, 111.5] },
+	XL: { nums: '40 / 42', chest: [112, 117], waist: [102, 107], hip: [116.5, 121.5] },
+	XXL: { nums: '44 / 46', chest: [122, 127], waist: [112, 117], hip: [126.5, 131.5] },
 };
 
 // ---------- Delivery (South Africa only) ----------
@@ -61,6 +74,7 @@ export const shopRules = [
 	`Shirts marked “Ready now” are already painted. Pay in full and it’s yours.`,
 	`Any other size is a pre-order: pay half (${shop.currency}${shop.deposit}) up front and the rest when you collect.`,
 	`Deposits can’t be refunded, because the shirt is bought and painted just for you.`,
+	`Pre-orders and custom orders can’t be refunded once the first payment is in, because I start working on your design straight away.`,
 	`Pay by EFT or cash. Use your name as the reference. Shirts are handed over once the EFT shows in my account.`,
 	`Ready in about 7 days from your deposit. Allow 10 days for 3 or more shirts.`,
 	`We only take orders inside South Africa for now.`,

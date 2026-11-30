@@ -46,3 +46,19 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 - Kay pasted the body ('to fit') chart: bust/waist/hip cm, each letter size = two number sizes (XS 24/26 ... 2XL 44/46). Now in `sizeChart` (shop.ts) as [min, max] ranges.
 - Size guide changed from 'measure a flat shirt' to 'measure yourself': body drawing (bust/waist/hips), finder takes BUST cm, between sizes = go up, outside XS-2XL = message on WhatsApp.
 - Kay hasn't reviewed it yet.
+
+## 2026-11-30 (session 2): pricing, copy, men's chart, plans
+- Headline now "Anime Designs: For YOU"; lede "Original anime art and fan art. Hand-painted, not printed." (`shop.tagline` in shop.ts is still the old text, also used as the meta description: ask Kay.)
+- Prices: R250 drop price stays default. Crimson Moon SMALL print (size S, ready now) = R150 via `readyPrice: { S: 150 }` on the product, that shirt only; other sizes/pre-orders stay R250. Hero button + card say "from R150".
+- Planned listings, NOT on the site yet (Kay adding photos 2026-12-01): white anime tee L female, same design, bigger print, has spots/flaws = R200 (mention flaws honestly); ronin samurai male M from PEP = R250 (not finished).
+- Two-month payment plan was added then REMOVED (Kay: "for now"). Open question if it returns: deposit vs equal halves, ready-now + pre-orders both. The "pre-orders/custom: no refund once the first payment is in, I start the design" rule stayed in shopRules.
+- Men's size chart added (`menSizeChart`, Pep "mens outerwear & sleepwear" guide, XS-XXL). Finder takes bust/chest cm and highlights BOTH tables. Check the XS row against the label (chest 72-77 vs number size 28/29 looked odd).
+- Delivery (PAXI/Pudo) is added ON TOP of the shirt price, buyer pays. Not part of the margin.
+- Rough earnings talk: 2 shirts/day x 5 days = ~43/month. At R250 and a ~R100 cost guess, ~R6,450/month profit if all sold. Demand + painting time are the limits. Kay's actual cost per shirt unknown: ask.
+
+## PLANS (Kay, 2026-11-30)
+- Photos of the other designs: Kay adds them 2026-11-30 to 2026-12-01.
+- After the third shirt is finished: put the site public + start marketing, small first, grow later (hosting plan above: GitHub repo + Netlify + GoDaddy domain).
+- **Facebook page**: Kay will make one for Oh KAY Inked (not started). Keep it in step with the site: same prices, size guide, delivery, rules. Fan-art caution: lead with original designs.
+- **WhatsApp catalogue**: build a solid one (WhatsApp Business catalogue). Each item: photos, name, price, sizes, ready-now vs pre-order, delivery options. Reuse text from `src/shop.ts` so prices never differ between site, Facebook and WhatsApp.
+- Whenever a price changes, update shop.ts first, then Facebook + the WhatsApp catalogue.
