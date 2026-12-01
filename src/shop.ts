@@ -8,6 +8,8 @@ export const shop = {
 	// KAY: your WhatsApp number in international form, no + or spaces (e.g. 27821234567).
 	// While it's empty, the order button opens WhatsApp and lets the buyer pick the contact.
 	whatsapp: '27792184509', // 079 218 4509
+	// Business email (Kay, 2026-12-01). Buyers can order or ask questions by email as well as WhatsApp.
+	email: 'ohKAYInked@proton.me',
 	currency: 'R',
 	price: 250, // draft price (NOTES.md), KAY to confirm
 	deposit: 125, // half deposit for pre-orders
@@ -120,7 +122,7 @@ export const faq = [
 	{ q: 'Do you ship outside South Africa?', a: 'Not yet. Right now we only take orders inside South Africa.' },
 	{ q: 'How does delivery work, and what does it cost?', a: 'In Witbank you collect for free. Anywhere else in South Africa, choose a Pudo locker (from about R60, about 1 to 3 working days) or a PEP store with PAXI (R59.95 for 7 to 9 working days, or R109.95 for 3 to 5). The fee is added to your order, and the full amount is paid before it’s sent.' },
 	{ q: 'How do I look after my shirt?', a: 'CARE' },
-	{ q: 'How do I order?', a: 'Pick a design and size, then tap “Order on WhatsApp”. For something new, use the custom order form. Your message is written for you.' },
+	{ q: 'How do I order?', a: `Pick a design and size, then tap “Order on WhatsApp” or “Order by email”. For something new, use the custom order form. Your message is written for you. You can also email me at ${shop.email}.` },
 ];
 
 // ---------- Care ----------

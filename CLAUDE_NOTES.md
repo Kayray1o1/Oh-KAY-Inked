@@ -89,3 +89,6 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 - Kay: the hem corners were marked by accident, she painted them into the design (alt text updated). Still disclose the flaw/marks honestly; she calls the R200 price for the flawed L.
 - 2026-12-01: clicking S/L in the panel swaps the main photo (`sizeImage` in shop.ts); other sizes keep the photo and say 'Not in stock right now. This size/design will be made once you order it.'
 - 2026-12-01: scarcity copy added (hero sticker, card link, size buttons '1 left', status line). Size buttons + status read inStock counts; the hero sticker and card link are HARDCODED text, update them when stock changes.
+
+## 2026-12-01: email contact
+- Kay's business email `ohKAYInked@proton.me` is in `src/shop.ts` (`shop.email`). Product panel + custom form now have an "Order by email" / "Send my custom request by email" button (mailto, same pre-written message as WhatsApp, enabled/disabled together with the WhatsApp button). Footer shows the email + WhatsApp. FAQ "How do I order?" mentions both. Build passes; not yet eyeballed in a browser by Kay.

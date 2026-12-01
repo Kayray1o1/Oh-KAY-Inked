@@ -408,3 +408,8 @@ dialog::backdrop { background: rgba(5, 3, 5, 0.75); backdrop-filter: blur(6px); 
 	*, *::before, *::after { animation: none !important; transition: none !important; }
 	.reveal { opacity: 1; transform: none; }
 }
+
+.btn-mail { width: 100%; margin-top: 0.6rem; background: transparent; border: 1px solid var(--line); box-shadow: none; }
+.btn-mail:hover { border-color: var(--rose); box-shadow: none; }
+.btn-mail.disabled { opacity: 0.45; }
+.footer a { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
