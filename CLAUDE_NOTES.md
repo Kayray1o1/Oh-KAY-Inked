@@ -97,3 +97,4 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 - Moonlit Ronin (men's M, 1 ready, R250) is a real listing; replaces the locked "Next drop" card. Page now loops over `products` (one panel each). Build + panel test passed.
 - Waiting on Kay: review it, name OK?, small dark marks visible on the white fabric in the photos (wash out, or disclose/discount?), then push (push = live).
 - Launch posts drafted: `Projects\Entrepreneurial-Endeavors\Anime-Shirts\Launch_Posts.md`.
+- 2026-12-03 LATER: PUSHED and verified live on ohkayinked.co.za. Kay: the specks are tiny and will wash off; she'll update photos later. Next: WhatsApp catalogue, Facebook page, launch posts.
