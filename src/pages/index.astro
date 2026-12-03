@@ -3,8 +3,14 @@ import Base from '../layouts/Base.astro';
 import { shop, products, sizeChart, menSizeChart, shopRules, custom, customRules, faq, care, delivery } from '../shop';
 const p = products[0];
 const price = `${shop.currency}${shop.price}`;
-const lowest = Math.min(shop.price, ...Object.values(p.readyPrice));
-const fromPrice = lowest < shop.price ? `from ${shop.currency}${lowest}` : price;
+type Product = (typeof products)[number];
+const fromPrice = (x: Product) => {
+	const lowest = Math.min(shop.price, ...Object.values(x.readyPrice));
+	return lowest < shop.price ? `from ${shop.currency}${lowest}` : price;
+};
+const stockSizes = (x: Product) => Object.keys(x.inStock).join(' and ');
+const readyLine = (x: Product) =>
+	Object.keys(x.inStock).map((sz) => `Size ${sz}, ready now: ${shop.currency}${(x.readyPrice as Record<string, number>)[sz] ?? shop.price}. `).join('');
 ---
 <Base>
 	<!-- NAV -->
@@ -38,7 +44,7 @@ const fromPrice = lowest < shop.price ? `from ${shop.currency}${lowest}` : price
 				<h1>Anime Designs: For <span class="red">YOU</span></h1>
 				<p class="lede">Original anime art and fan art. Hand-painted, not printed.</p>
 				<div class="hero-cta">
-					<button class="btn" data-open-product={p.id}>Shop Crimson Moon · {fromPrice}</button>
+					<button class="btn" data-open-product={p.id}>Shop Crimson Moon · {fromPrice(p)}</button>
 					<a href="#custom" class="btn btn-ghost">✦ Custom order</a>
 				</div>
 				<ul class="hero-facts">
@@ -70,37 +76,23 @@ const fromPrice = lowest < shop.price ? `from ${shop.currency}${lowest}` : price
 			<div class="section-head">
 				<p class="eyebrow">The shop</p>
 				<h2>Drop 01</h2>
-				<p>One design out now. More villains (and art) on the way.</p>
+				<p>Two designs out now. More villains (and art) on the way.</p>
 			</div>
 			<div class="grid">
-				<button class="card card-live" data-open-product={p.id}>
-					<div class="card-img">
-						<img src={p.images[1].src} alt={p.images[1].alt} loading="lazy" />
-						<img class="card-img-alt" src={p.images[0].src} alt="" loading="lazy" />
-					</div>
-					<div class="card-body">
-						<span class="tag">{p.line}</span>
-						<h3>{p.name}</h3>
-						<p>{p.blank}</p>
-						<div class="card-foot"><span class="price">{fromPrice}</span><span class="link">Only 1 left in S and L →</span></div>
-					</div>
-				</button>
-
-				<div class="card card-locked" tabindex="0">
-					<div class="card-img locked-art">
-						<svg viewBox="0 0 200 240" aria-hidden="true">
-							<circle cx="100" cy="95" r="62" class="lk-moon" />
-							<path class="lk-fig" d="M40 92h120l-10 8H50z M78 100c4 30 2 70-14 126h72c-16-56-18-96-14-126z M128 120l52-70" />
-						</svg>
-						<span class="lock">Coming soon</span>
-					</div>
-					<div class="card-body">
-						<span class="tag">Lone Warrior line</span>
-						<h3>Next drop</h3>
-						<p>A ronin under a blood moon. Hover to peek.</p>
-						<div class="card-foot"><span class="price muted">Soon</span></div>
-					</div>
-				</div>
+				{products.map((x) => (
+					<button class="card card-live" data-open-product={x.id}>
+						<div class="card-img">
+							<img src={x.images[1].src} alt={x.images[1].alt} loading="lazy" />
+							<img class="card-img-alt" src={x.images[0].src} alt="" loading="lazy" />
+						</div>
+						<div class="card-body">
+							<span class="tag">{x.line}</span>
+							<h3>{x.name}</h3>
+							<p>{x.blank}</p>
+							<div class="card-foot"><span class="price">{fromPrice(x)}</span><span class="link">Only 1 left in {stockSizes(x)} →</span></div>
+						</div>
+					</button>
+				))}
 
 				<a class="card card-live card-custom" href="#custom">
 					<div class="card-img custom-art">
@@ -322,99 +314,69 @@ const fromPrice = lowest < shop.price ? `from ${shop.currency}${lowest}` : price
 	</footer>
 
 	<!-- PRODUCT PANEL -->
-	<dialog class="product" id={`dlg-${p.id}`} aria-labelledby="pd-title">
-		<button class="close" data-close aria-label="Close">×</button>
-		<div class="pd">
-			<div class="pd-gallery">
-				<div class="pd-main" data-lens-host>
-					<img src={p.images[0].src} alt={p.images[0].alt} data-main />
-					<span class="lens" data-lens aria-hidden="true"></span>
-				</div>
-				<div class="thumbs">
-					{p.images.map((im, i) => (
-						<button class={i === 0 ? 'thumb on' : 'thumb'} data-thumb={im.src} data-alt={im.alt} aria-label={`Show photo ${i + 1}`}>
-							<img src={im.src} alt="" />
-						</button>
-					))}
-				</div>
-				<p class="small">Hover the photo to zoom.</p>
-			</div>
-			<div class="pd-info">
-				<span class="tag">{p.line}</span>
-				<h2 id="pd-title">{p.name}</h2>
-				<p class="price big" data-price>{price}</p>
-					<p class="small">{Object.entries(p.readyPrice).map(([sz, v]) => `Size ${sz}, ready now: ${shop.currency}${v}. `).join('')}Other sizes are pre-orders at {price}.</p>
-				<p>{p.blurb}</p>
-				<fieldset class="size-pick">
-					<legend>Size <a href="#sizes" data-close>size guide</a></legend>
-					<div class="size-btns">
-						{p.sizes.map((s) => (
-							<button type="button" class={p.inStock[s] ? 'sz ready' : 'sz'} data-size={s} aria-pressed="false">
-								{s}{p.inStock[s] ? <i>{p.inStock[s] === 1 ? '1 left' : 'ready'}</i> : null}
+	{products.map((p) => (
+		<dialog class="product" id={`dlg-${p.id}`} aria-labelledby={`pd-title-${p.id}`}>
+			<button class="close" data-close aria-label="Close">×</button>
+			<div class="pd">
+				<div class="pd-gallery">
+					<div class="pd-main" data-lens-host>
+						<img src={p.images[0].src} alt={p.images[0].alt} data-main />
+						<span class="lens" data-lens aria-hidden="true"></span>
+					</div>
+					<div class="thumbs">
+						{p.images.map((im, i) => (
+							<button class={i === 0 ? 'thumb on' : 'thumb'} data-thumb={im.src} data-alt={im.alt} aria-label={`Show photo ${i + 1}`}>
+								<img src={im.src} alt="" />
 							</button>
 						))}
 					</div>
-				</fieldset>
-				<div class="pd-deliv">
-					<fieldset class="chips">
-						<legend>Delivery <span class="legend-note">South Africa only</span></legend>
-						{delivery.map((d, i) => <label><input type="radio" name="pd-deliv" value={d.id} checked={i === 0} /><span>{d.name}</span></label>)}
-					</fieldset>
-					<p class="deliv-note" data-deliv-note>{delivery[0].detail}</p>
+					<p class="small">Hover the photo to zoom.</p>
 				</div>
-				<div class="status" data-status>Pick a size to see when you can have it.</div>
-				<div class="care-box">
-						<p class="care-box-title">Shirt care, before you order</p>
-						<ul>{care.map((c) => <li><b>{c.t}:</b> {c.d}</li>)}</ul>
+				<div class="pd-info">
+					<span class="tag">{p.line}</span>
+					<h2 id={`pd-title-${p.id}`}>{p.name}</h2>
+					<p class="price big" data-price>{price}</p>
+						<p class="small">{readyLine(p)}Other sizes are pre-orders at {price}.</p>
+					<p>{p.blurb}</p>
+					<fieldset class="size-pick">
+						<legend>Size <a href="#sizes" data-close>size guide</a></legend>
+						<div class="size-btns">
+							{p.sizes.map((s) => (
+								<button type="button" class={p.inStock[s] ? 'sz ready' : 'sz'} data-size={s} aria-pressed="false">
+									{s}{p.inStock[s] ? <i>{p.inStock[s] === 1 ? '1 left' : 'ready'}</i> : null}
+								</button>
+							))}
+						</div>
+					</fieldset>
+					<div class="pd-deliv">
+						<fieldset class="chips">
+							<legend>Delivery <span class="legend-note">South Africa only</span></legend>
+							{delivery.map((d, i) => <label><input type="radio" name={`pd-deliv-${p.id}`} value={d.id} checked={i === 0} /><span>{d.name}</span></label>)}
+						</fieldset>
+						<p class="deliv-note" data-deliv-note>{delivery[0].detail}</p>
 					</div>
-				<a class="btn btn-wa disabled" data-order href="#" aria-disabled="true" target="_blank" rel="noopener">
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.2-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.2-3.6-.8-3-1.2-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .1 0 .7-.2 1.3Z"/></svg>
-					Order on WhatsApp
-				</a>
-				<a class="btn btn-mail disabled" data-order-mail href="#" aria-disabled="true">Order by email</a>
-				<ul class="pd-notes">
-					<li>Pay by EFT or cash</li>
-					<li>Free collection in {shop.town}, or Pudo / PEP anywhere in SA</li>
-					<li>Painted by hand, not printed</li>
-				</ul>
+					<div class="status" data-status>Pick a size to see when you can have it.</div>
+					<div class="care-box">
+							<p class="care-box-title">Shirt care, before you order</p>
+							<ul>{care.map((c) => <li><b>{c.t}:</b> {c.d}</li>)}</ul>
+						</div>
+					<a class="btn btn-wa disabled" data-order href="#" aria-disabled="true" target="_blank" rel="noopener">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.2-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.2-3.6-.8-3-1.2-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .1 0 .7-.2 1.3Z"/></svg>
+						Order on WhatsApp
+					</a>
+					<a class="btn btn-mail disabled" data-order-mail href="#" aria-disabled="true">Order by email</a>
+					<ul class="pd-notes">
+						<li>Pay by EFT or cash</li>
+						<li>Free collection in {shop.town}, or Pudo / PEP anywhere in SA</li>
+						<li>Painted by hand, not printed</li>
+					</ul>
+				</div>
 			</div>
-		</div>
-	</dialog>
+		</dialog>
+	))}
 
-	<script is:inline define:vars={{ shop, product: p, sizeChart, menSizeChart, delivery }}>
-		// ---------- product panel ----------
-		const dlg = document.getElementById('dlg-' + product.id);
-		document.querySelectorAll('[data-open-product]').forEach((b) =>
-			b.addEventListener('click', () => dlg.showModal())
-		);
-		dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
-		dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-
-		const main = dlg.querySelector('[data-main]');
-		dlg.querySelectorAll('[data-thumb]').forEach((t) =>
-			t.addEventListener('click', () => {
-				main.src = t.dataset.thumb;
-				main.alt = t.dataset.alt;
-				dlg.querySelectorAll('.thumb').forEach((x) => x.classList.toggle('on', x === t));
-			})
-		);
-
-		// magnifier lens
-		const host = dlg.querySelector('[data-lens-host]');
-		const lens = dlg.querySelector('[data-lens]');
-		const Z = 2.6;
-		host.addEventListener('pointermove', (e) => {
-			const r = host.getBoundingClientRect();
-			const x = e.clientX - r.left, y = e.clientY - r.top;
-			lens.style.left = x + 'px';
-			lens.style.top = y + 'px';
-			lens.style.backgroundImage = `url(${main.src})`;
-			lens.style.backgroundSize = `${r.width * Z}px ${r.height * Z}px`;
-			lens.style.backgroundPosition = `${-(x * Z - 70)}px ${-(y * Z - 70)}px`;
-			host.classList.add('zoom');
-		});
-		host.addEventListener('pointerleave', () => host.classList.remove('zoom'));
-
+	<script is:inline define:vars={{ shop, products, sizeChart, menSizeChart, delivery }}>
+		// ---------- product panels ----------
 		// size + order
 		const dById = Object.fromEntries(delivery.map((d) => [d.id, d]));
 		const wireDeliv = (root, name) => {
@@ -423,51 +385,85 @@ const fromPrice = lowest < shop.price ? `from ${shop.currency}${lowest}` : price
 				r.addEventListener('change', () => { note.textContent = dById[r.value].detail; })
 			);
 		};
-		wireDeliv(dlg, 'pd-deliv');
 		wireDeliv(document.querySelector('[data-custom]'), 'deliv');
-		const status = dlg.querySelector('[data-status]');
-		const order = dlg.querySelector('[data-order]');
-		const orderMail = dlg.querySelector('[data-order-mail]');
-		const mailTo = (subject, body) => `mailto:${shop.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-		const R = shop.currency;
-		let pickedSize = null;
-		const updateOrder = () => {
-				const s = pickedSize;
-				if (!s) return;
-				const d = dById[dlg.querySelector('input[name="pd-deliv"]:checked').value];
-				const posted = d.id !== 'collect';
-				const ready = (product.inStock[s] || 0) > 0;
-				const cost = (ready && product.readyPrice[s]) || shop.price;
-				dlg.querySelector('[data-price]').textContent = R + cost;
-				status.innerHTML = ready
-					? `<b class="ok">Ready now. Only ${product.inStock[s]} left in this size.</b> It’s already painted, a one-off. Pay ${R}${cost}${posted ? ` + delivery (${d.price})` : ''} and it’s yours. When it’s gone, the next one is made to order.`
-					: posted
-						? `<b>Not in stock right now.</b> This size/design will be made once you order it. Ready in about 7 days. Pay ${R}${shop.price} + delivery (${d.price}) in full before it’s sent.`
-						: `<b>Not in stock right now.</b> This size/design will be made once you order it. Pay ${R}${shop.deposit} now, ${R}${shop.price - shop.deposit} when you collect. Ready in about 7 days.`;
-				const msg = `Hi Kay! I’d like to order the ${product.name} shirt in size ${s} (${ready ? 'ready now' : 'pre-order'}, ${R}${cost}).
+		products.forEach((product) => {
+			const dlg = document.getElementById('dlg-' + product.id);
+			document.querySelectorAll(`[data-open-product="${product.id}"]`).forEach((b) =>
+				b.addEventListener('click', () => dlg.showModal())
+			);
+			dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+			dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+			const main = dlg.querySelector('[data-main]');
+			dlg.querySelectorAll('[data-thumb]').forEach((t) =>
+				t.addEventListener('click', () => {
+					main.src = t.dataset.thumb;
+					main.alt = t.dataset.alt;
+					dlg.querySelectorAll('.thumb').forEach((x) => x.classList.toggle('on', x === t));
+				})
+			);
+
+			// magnifier lens
+			const host = dlg.querySelector('[data-lens-host]');
+			const lens = dlg.querySelector('[data-lens]');
+			const Z = 2.6;
+			host.addEventListener('pointermove', (e) => {
+				const r = host.getBoundingClientRect();
+				const x = e.clientX - r.left, y = e.clientY - r.top;
+				lens.style.left = x + 'px';
+				lens.style.top = y + 'px';
+				lens.style.backgroundImage = `url(${main.src})`;
+				lens.style.backgroundSize = `${r.width * Z}px ${r.height * Z}px`;
+				lens.style.backgroundPosition = `${-(x * Z - 70)}px ${-(y * Z - 70)}px`;
+				host.classList.add('zoom');
+			});
+			host.addEventListener('pointerleave', () => host.classList.remove('zoom'));
+
+			wireDeliv(dlg, 'pd-deliv-' + product.id);
+			const status = dlg.querySelector('[data-status]');
+			const order = dlg.querySelector('[data-order]');
+			const orderMail = dlg.querySelector('[data-order-mail]');
+			const mailTo = (subject, body) => `mailto:${shop.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+			const R = shop.currency;
+			let pickedSize = null;
+			const updateOrder = () => {
+					const s = pickedSize;
+					if (!s) return;
+					const d = dById[dlg.querySelector(`input[name="pd-deliv-${product.id}"]:checked`).value];
+					const posted = d.id !== 'collect';
+					const ready = (product.inStock[s] || 0) > 0;
+					const cost = (ready && product.readyPrice[s]) || shop.price;
+					dlg.querySelector('[data-price]').textContent = R + cost;
+					status.innerHTML = ready
+						? `<b class="ok">Ready now. Only ${product.inStock[s]} left in this size.</b> It’s already painted, a one-off. Pay ${R}${cost}${posted ? ` + delivery (${d.price})` : ''} and it’s yours. When it’s gone, the next one is made to order.`
+						: posted
+							? `<b>Not in stock right now.</b> This size/design will be made once you order it. Ready in about 7 days. Pay ${R}${shop.price} + delivery (${d.price}) in full before it’s sent.`
+							: `<b>Not in stock right now.</b> This size/design will be made once you order it. Pay ${R}${shop.deposit} now, ${R}${shop.price - shop.deposit} when you collect. Ready in about 7 days.`;
+					const msg = `Hi Kay! I’d like to order the ${product.name} shirt in size ${s} (${ready ? 'ready now' : 'pre-order'}, ${R}${cost}).
 Delivery: ${d.msg}`;
-				order.href = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(msg)}`;
-				order.classList.remove('disabled');
-				order.removeAttribute('aria-disabled');
-				orderMail.href = mailTo(`Order: ${product.name} shirt, size ${s}`, msg);
-				orderMail.classList.remove('disabled');
-				orderMail.removeAttribute('aria-disabled');
-		};
-		dlg.querySelectorAll('[data-size]').forEach((b) =>
-			b.addEventListener('click', () => {
-				dlg.querySelectorAll('[data-size]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-				pickedSize = b.dataset.size;
-				const idx = product.sizeImage[pickedSize];
-				if (idx !== undefined) dlg.querySelectorAll('[data-thumb]')[idx].click();
-				updateOrder();
-			})
-		);
-		dlg.querySelectorAll('input[name="pd-deliv"]').forEach((r) => r.addEventListener('change', updateOrder));
-		order.addEventListener('click', (e) => {
-			if (order.classList.contains('disabled')) { e.preventDefault(); status.classList.add('nudge'); setTimeout(() => status.classList.remove('nudge'), 500); }
-		});
-		orderMail.addEventListener('click', (e) => {
-			if (orderMail.classList.contains('disabled')) { e.preventDefault(); status.classList.add('nudge'); setTimeout(() => status.classList.remove('nudge'), 500); }
+					order.href = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(msg)}`;
+					order.classList.remove('disabled');
+					order.removeAttribute('aria-disabled');
+					orderMail.href = mailTo(`Order: ${product.name} shirt, size ${s}`, msg);
+					orderMail.classList.remove('disabled');
+					orderMail.removeAttribute('aria-disabled');
+			};
+			dlg.querySelectorAll('[data-size]').forEach((b) =>
+				b.addEventListener('click', () => {
+					dlg.querySelectorAll('[data-size]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+					pickedSize = b.dataset.size;
+					const idx = product.sizeImage[pickedSize];
+					if (idx !== undefined) dlg.querySelectorAll('[data-thumb]')[idx].click();
+					updateOrder();
+				})
+			);
+			dlg.querySelectorAll(`input[name="pd-deliv-${product.id}"]`).forEach((r) => r.addEventListener('change', updateOrder));
+			order.addEventListener('click', (e) => {
+				if (order.classList.contains('disabled')) { e.preventDefault(); status.classList.add('nudge'); setTimeout(() => status.classList.remove('nudge'), 500); }
+			});
+			orderMail.addEventListener('click', (e) => {
+				if (orderMail.classList.contains('disabled')) { e.preventDefault(); status.classList.add('nudge'); setTimeout(() => status.classList.remove('nudge'), 500); }
+			});
 		});
 
 		// ---------- hero tilt ----------

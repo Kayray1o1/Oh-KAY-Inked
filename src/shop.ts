@@ -40,6 +40,24 @@ export const products = [
 		sizeImage: { S: 0, L: 3 } as Partial<Record<Size, number>>,
 		sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL'] as Size[],
 	},
+	{
+		id: 'moonlit-ronin',
+		name: 'Moonlit Ronin',
+		line: 'Lone Warrior line',
+		blank: 'White tee, men’s fit',
+		blurb:
+			'A long-haired ronin with a scarred cheek, layered shoulder armour, a katana and a hannya mask, standing before a blood moon. Painted by hand on a white cotton tee.',
+		images: [
+			{ src: '/images/moonlit-ronin-white-tee.jpg', alt: 'Men’s white T-shirt with the Moonlit Ronin design on the front' },
+			{ src: '/images/moonlit-ronin-print-closeup.jpg', alt: 'Close-up of the full Moonlit Ronin painting' },
+			{ src: '/images/moonlit-ronin-face-detail.jpg', alt: 'Detail of the ronin’s face and scar' },
+			{ src: '/images/moonlit-ronin-hanging.jpg', alt: 'The Moonlit Ronin shirt on a hanger, showing the full length' },
+		],
+		inStock: { M: 1 } as Partial<Record<Size, number>>,
+		readyPrice: {} as Partial<Record<Size, number>>,
+		sizeImage: { M: 0 } as Partial<Record<Size, number>>,
+		sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL'] as Size[],
+	},
 ];
 
 // Size chart: BODY measurements in cm ("to fit"), from the chart Kay gave 2026-11-30.

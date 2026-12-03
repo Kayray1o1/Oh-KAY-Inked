@@ -92,3 +92,8 @@ First design pass built and screenshot-checked (desktop + mobile, no console err
 
 ## 2026-12-01: email contact
 - Kay's business email `ohKAYInked@proton.me` is in `src/shop.ts` (`shop.email`). Product panel + custom form now have an "Order by email" / "Send my custom request by email" button (mailto, same pre-written message as WhatsApp, enabled/disabled together with the WhatsApp button). Footer shows the email + WhatsApp. FAQ "How do I order?" mentions both. Build passes; not yet eyeballed in a browser by Kay.
+
+## PICK UP HERE - 2026-12-03: shirt #3 added (committed, NOT pushed)
+- Moonlit Ronin (men's M, 1 ready, R250) is a real listing; replaces the locked "Next drop" card. Page now loops over `products` (one panel each). Build + panel test passed.
+- Waiting on Kay: review it, name OK?, small dark marks visible on the white fabric in the photos (wash out, or disclose/discount?), then push (push = live).
+- Launch posts drafted: `Projects\Entrepreneurial-Endeavors\Anime-Shirts\Launch_Posts.md`.
